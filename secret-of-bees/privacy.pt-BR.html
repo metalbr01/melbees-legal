@@ -14,6 +14,31 @@
   <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 14/12/2026</p>
 
   <!--
+    VERSÃO 12 = A IDADE DE CONSENTIMENTO (#816, 14/12/2026): na seção 5, a frase ambígua "onde esse limite for
+    maior que o nosso" dá lugar à regra pelo seu valor (18 anos em todos os países para o que depende de
+    consentimento, acima das idades de 13 a 16 da Europa) e cita a pergunta de rastreamento do iPhone, o parágrafo
+    dos Estados Unidos passa a descrever o que acontece de fato com quem responde menos de 13 (o login obrigatório
+    no Duelo e os dados de conta incluídos), e o pedido de exclusão dos pais cita também a conta; na seção 6, o
+    item "18 ou mais" diz onde a caixa do Google pede consentimento e onde ela não aparece; na seção 15, o item
+    "Anúncios" deixa de dizer "só no Android" (o iPhone e o navegador têm as suas opções desde #345 e #488), e o
+    item "Qualquer outro pedido" passa a responder em até 15 dias corridos a contar do recebimento, e não 30 (LGPD
+    art. 19, II), e o pedido de apagar a conta sem o jogo é atendido sem demora injustificada, em até 30 dias ou antes, se a lei
+    do país pedir menos (o mês do RGPD, art. 12(3), é mais curto em fevereiro), como na página Apagar sua conta
+    (#857, specs/70-compliance/privacy-and-compliance.md §4). Revisão
+    por Codex e AGY, sem parecer jurídico. Resultados registrados na #816
+    (specs/70-compliance/consent-age-by-market.md) e na #857. Nenhum dado novo é coletado. Publicar na palavra do orquestrador com o sim do Owner; a data de "Última
+    atualização" passa a ser a da publicação. Pode ser publicada junto com a VERSÃO 11 (#815) ou depois dela.
+
+    VERSÃO 11 = A REVISÃO DE PARTIDAS E A SUSPENSÃO (#815, 14/12/2026): na seção 9, o parágrafo "A revisão
+    de partidas e a suspensão" (o registro das decisões do ranking, admin.audit, que hoje fica com o
+    identificador depois de apagada a conta, até a #856; o aviso por e-mail e por recado); na seção 8, o uso
+    do e-mail da conta para esse aviso; na seção 14, a retenção desse registro e das mensagens de um caso (24 meses). Corrige também a lista de
+    jogadas crua: 7 dias depois do resultado (Run) ou 30 depois da data (Diário), guardada enquanto está no
+    Top 10 do quadro do Run (leaderboard-v2.md §8), e não 60 dias. Acompanha a seção 9 dos Termos, "Quando
+    uma regra é quebrada" (leaderboard-v2.md §12.1). Revisado pelos consultores (Codex e AGY), não por um
+    advogado. Publicar na palavra do Owner, junto com os Termos e depois da versão 10, com um recado a todos
+    no mesmo dia (Termos, seção 17); a data de "Última atualização" passa a ser a da publicação.
+
     VERSÃO 10 = O ANÚNCIO DO NAVEGADOR LIGADO (#845, 14/12/2026): o Google aprovou os anúncios de jogos H5 para
     diario.melbees.games em 14/12/2026. As frases "preparado/desligado até o AdSense aprovar" (seções 2.3, 5, 6
     e 13) passam ao estado real: ligado no Desafio do navegador em diario.melbees.games, o recompensado e o de
@@ -511,13 +536,27 @@
         usar a informação em publicidade, que é a única coisa para a qual precisaríamos de idade.</li>
   </ul>
   <p><strong>No Desafio web, em diario.melbees.games, onde os anúncios estão ligados</strong>, vale a mesma faixa para os dois anúncios. O aviso e as opções são os da <a href="#anuncio-navegador">seção 2.3</a>: sem responder, nenhum anúncio é pedido e o Duelo continua; nenhum anúncio é personalizado, em nenhuma faixa. O navegador não usa Firebase.</p>
-  <p><strong>Estados Unidos.</strong> Não coletamos conscientemente dados pessoais de crianças
-     menores de 13 anos para os fins que a COPPA restringe. <strong>União Europeia e Reino
-     Unido.</strong> Alguns países fixam entre 13 e 16 anos a idade a partir da qual um adolescente
-     pode consentir sozinho; onde esse limite for maior que o nosso, a personalização de anúncios
-     depende do consentimento válido descrito na <a href="#anuncios">seção 6</a>.</p>
+  <p id="idade-consentimento"><strong>A idade de consentimento, em cada país.</strong> Para serviços
+     online que dependem de consentimento, a idade para consentir sozinho varia conforme a lei e o uso dos
+     dados. É de 13 anos no Reino Unido, de 13 a 16 anos na União Europeia e no Espaço Econômico Europeu,
+     e chega a 18 anos em alguns lugares. <strong>Para o anúncio personalizado, a nossa idade é 18 anos,
+     em todos os países</strong>, igual ou acima de todas as idades fixas que encontramos. Com menos de 18
+     anos, ou sem resposta, nenhum anúncio é personalizado, a caixa de consentimento de anúncios do Google
+     não aparece nos aplicativos e as análises de uso não guardam identificador, em qualquer país. No
+     iPhone, a Apple pode perguntar sobre rastreamento na abertura do jogo, antes da pergunta de idade, se
+     os ajustes do aparelho permitirem (<a href="#att">seção 6</a>). Com 18 anos ou mais, o anúncio dos aplicativos pode ser
+     personalizado, nas condições da <a href="#anuncios">seção 6</a>; o do navegador nunca é
+     personalizado.</p>
+  <p><strong>Estados Unidos.</strong> A COPPA protege as crianças com menos de 13 anos. Para quem
+     responde menos de 13, ou não responde, o anúncio dos aplicativos é voltado a crianças e vai sem
+     identificador de publicidade, e as análises de uso não guardam identificador. No Android, os
+     relatórios de falha levam um identificador de instalação em todas as idades
+     (<a href="#analises">seção 10</a>). O login é opcional no jogo solo e obrigatório no Duelo; quando
+     usado, guarda os dados de conta da <a href="#conta">seção 8</a> (o e-mail e, com o Google, também o
+     nome e o link da foto). Se você tem menos de 13 anos, peça a um pai, mãe ou responsável antes de
+     entrar com uma conta.</p>
   <p>Se você é pai, mãe ou responsável e acredita que uma criança nos enviou dados pessoais - pela
-     tela de feedback, por exemplo -, escreva para
+     tela de feedback ou entrando com uma conta, por exemplo -, escreva para
      <a href="mailto:contact@melbees.games">contact@melbees.games</a> e nós apagamos.</p>
 
   <h2 id="anuncios">6. Anúncios</h2>
@@ -538,11 +577,13 @@
         mais baixa, a personalização é desligada e <strong>o identificador de publicidade do
         aparelho (AAID) não é enviado</strong>.</li>
     <li><strong>13 a 17:</strong> anúncio <strong>não personalizado</strong>.</li>
-    <li><strong>18 ou mais:</strong> o anúncio <strong>pode</strong> ser personalizado - e só é se
-        você consentir. O pedido de consentimento é a caixa do próprio Google
-        (<em>User Messaging Platform</em>), exibida conforme as regras do seu país; na União Europeia
-        e no Reino Unido nada é personalizado sem o seu consentimento, e você pode mudá-lo depois
-        pela mesma caixa.</li>
+    <li><strong>18 ou mais:</strong> o anúncio <strong>pode</strong> ser personalizado. Na União
+        Europeia, no Espaço Econômico Europeu, no Reino Unido e na Suíça, a caixa do próprio Google
+        (<em>User Messaging Platform</em>) pede antes o seu consentimento, nada é personalizado sem
+        ele, e você pode mudá-lo depois pela mesma caixa (<a href="#direitos">seção 15</a>). Nos demais
+        países a caixa não aparece; no Android você pode limitar a personalização apagando ou redefinindo
+        o identificador de publicidade nas configurações do aparelho, e no iPhone nada é personalizado sem
+        <em>Permitir</em> (abaixo).</li>
   </ul>
   <p>Para um anúncio personalizado, o AdMob recebe o <strong>identificador de publicidade</strong> do
      seu aparelho - um identificador que você mesmo pode zerar ou apagar nas configurações do
@@ -618,11 +659,14 @@
      (<a href="#analises">seção 10</a>) nem em anúncios, e não são
      vendidos nem compartilhados. Nós vemos o e-mail e o nome no nosso painel de administração, que
      só nós usamos, e o e-mail também no nosso relatório interno (<a href="#relatorio-contas">abaixo</a>),
-     e em nenhum outro lugar. O painel lista as contas que entraram no jogo (o e-mail, o nome, as datas de
+     e em nenhum outro lugar, fora o e-mail que mandamos à conta quando suspendemos a conta ou removemos um
+     tempo dela do ranking online (<a href="#revisao">seção 9</a>), que fica na nossa caixa de e-mail pelo prazo
+     da <a href="#retencao">seção 14</a>. O painel lista as contas que entraram no jogo (o e-mail, o nome, as datas de
      criação e do último login, o apelido do ranking e se a conta tem Premium) para acharmos uma
      conta quando você pede por e-mail para apagá-la (<a href="delete-account.pt-BR.html">Apagar sua
-     conta</a>) ou pede uma cortesia do Premium, e quando damos uma cortesia do Premium. <strong>Tudo isso é apagado quando você apaga a
-     conta</strong> (<a href="#exclusao">seção 15</a>). O Supabase guarda ainda uma cópia do registro de
+     conta</a>) ou pede uma cortesia do Premium, quando damos uma cortesia do Premium, e para avisar a conta, no
+     e-mail dela, quando a suspendemos ou removemos um tempo dela do ranking online (<a href="#revisao">seção 9</a>). <strong>Os dados do painel são apagados quando você
+     apaga a conta</strong> (<a href="#exclusao">seção 15</a>). O Supabase guarda ainda uma cópia do registro de
      acesso nos registros técnicos dele, que ele mesmo apaga em poucos dias.</p>
   <p id="relatorio-contas"><strong>A lista de contas no nosso relatório interno.</strong> Uma vez por dia,
      uma cópia dessa lista vai para um relatório interno nosso, no Google Cloud (BigQuery), que também
@@ -701,8 +745,11 @@
   <p><strong>O que o público vê</strong> é apenas a lista das melhores marcas de cada quadro:
      posição, apelido, número, retrato e tempo. <strong>Nenhuma identificação de quem jogou aparece
      ali</strong>, nem para os outros jogadores nem para quem olhar de fora.</p>
-  <p>A lista de jogadas crua é apagada <strong>60 dias</strong> depois do envio; o tempo e a posição
-     ficam enquanto a sua conta existir. O nosso servidor do jogo <strong>não guarda o seu endereço
+  <p>A lista de jogadas crua é apagada depois da conferência: <strong>7 dias</strong> depois do
+     resultado, numa partida do Run, e <strong>30 dias</strong> depois da data, numa do Desafio diário.
+     Ela fica guardada enquanto a partida espera a conferência ou a revisão, e enquanto está entre as 10
+     melhores do quadro do Run, como prova de que o tempo é real. O tempo e a posição ficam, no máximo,
+     enquanto a sua conta existir. O nosso servidor do jogo <strong>não guarda o seu endereço
      IP</strong> em tabela nenhuma: ele o usa em memória, no instante da chamada, para limitar o número
      de pedidos. O Google Cloud, que hospeda o servidor como nosso operador, registra cada pedido feito
      a ele (o endereço IP, o tipo de aparelho, a hora e o endereço chamado) num registro técnico que ele
@@ -710,6 +757,14 @@
      ataque. Uma exceção: a contagem simples do Windows e do iPhone (<a href="#contagens">seção 10.1</a>)
      não fica nesse registro. O login guarda o IP à parte, no registro de acesso da conta (<a href="#conta">seção
      8</a>).</p>
+  <p id="revisao"><strong>A revisão de partidas e a suspensão.</strong> Quando revisamos uma partida ou
+     suspendemos uma conta do ranking online (Termos de Uso, seção 9), guardamos um registro da
+     decisão: o identificador opaco da conta, a partida, a data, a decisão e o motivo, sem o seu e-mail
+     nem o seu nome. Ele serve para defender o ranking contra trapaça e para responder a uma
+     contestação. Quando suspendemos uma conta, avisamos no e-mail da conta, que achamos no nosso painel
+     (<a href="#conta">seção 8</a>), e, nos aplicativos, por um recado no jogo endereçado a ela. Quando você apaga a
+     conta, a conta e as partidas são apagadas, mas esse registro fica, com o identificador da conta,
+     enquanto existir o ranking online (<a href="#retencao">seção 14</a>).</p>
 
 <h3 id="duelo">9.1 O Duelo, jogar com um amigo</h3>
 <p>O Duelo precisa de uma conta (<a href="#conta">seção 8</a>), porque o seu amigo vê o seu apelido e o seu rosto. Os dois vêm
@@ -997,7 +1052,8 @@
         até uma resposta nova a substituir ou até você sair da conta (<a href="#conta">seção 8</a>).</li>
     <li><strong>Conta e ranking</strong>: enquanto a conta existir, inclusive o e-mail, o nome, o link
         da foto e o registro de acesso que o login guarda (<a href="#conta">seção 8</a>). A lista de
-        jogadas crua é apagada em <strong>60 dias</strong>. Os registros técnicos do Supabase, em poucos
+        jogadas crua, em 7 ou 30 dias, ou enquanto a partida estiver entre as 10 melhores do quadro do
+        Run (<a href="#ranking">seção 9</a>). Os registros técnicos do Supabase, em poucos
         dias; o registro de pedidos do Google Cloud, em <strong>30 dias</strong>
         (<a href="#ranking">seção 9</a>).</li>
     <li><strong>As mensagens de uma sala do Duelo</strong>: até a sala acabar, em cerca de 30 minutos no máximo, e apagadas na hora; a entrada da sala numa lista pública, até 90 segundos depois da última renovação (<a href="#duelo">seção 9.1</a>).</li>
@@ -1010,11 +1066,18 @@
         chave de ID da Microsoft Store</strong>: até vencer, em 30 dias se não for renovada, e nunca
         além da conta (<a href="#windows">seção 2.1</a>).</li>
     <li><strong>Relatórios de feedback</strong>: no máximo <strong>24 meses</strong>.</li>
+    <li><strong>Mensagens de um caso do ranking</strong> (o aviso de suspensão ou de remoção de um tempo, a
+        contestação e a resposta): no máximo <strong>24 meses</strong> depois da última mensagem do caso,
+        para responder a uma nova contestação ou reclamação sobre ele (<a href="#revisao">seção 9</a>).</li>
     <li><strong>Análises (Firebase)</strong>: <strong>2 meses</strong>. <strong>Relatórios de falha
         (Crashlytics)</strong>: <strong>90 dias</strong> (<a href="#analises">seção 10</a>).</li>
     <li><strong>Registro de auditoria da compra</strong>: mantido para defesa contra fraude, e
         <strong>sem o identificador da conta</strong> a partir do momento em que você apaga a conta
         (<a href="#exclusao">seção 15</a>).</li>
+    <li><strong>Registro das decisões do ranking</strong> (revisão de partidas e suspensão): enquanto
+        existir o ranking online, para defendê-lo contra trapaça e responder a contestações. Ele fica
+        também depois que você apaga a conta, com o identificador opaco dela, sem e-mail nem nome
+        (<a href="#revisao">seção 9</a>).</li>
   </ul>
 
   <h2 id="direitos">15. Seus direitos, e como exercê-los</h2>
@@ -1033,16 +1096,20 @@
         apaga na hora a conta (com o e-mail, o nome, o link da foto e o registro de acesso que o login
         guarda), o apelido, o retrato, as partidas enviadas ao ranking e o vínculo da assinatura (no Windows, com a chave de ID da Microsoft Store); a cópia da conta no nosso relatório interno sai em no máximo 2 dias (<a href="#relatorio-contas">seção 8</a>). Sem o jogo
         instalado, use a página <a href="delete-account.pt-BR.html">Apagar sua conta</a>, e nós
-        atendemos em até <strong>30 dias</strong>. <strong>São duas ações diferentes</strong>: apagar
+        atendemos sem demora injustificada, em até <strong>30 dias</strong>, ou antes, se a lei do seu país pedir menos.
+        <strong>São duas ações diferentes</strong>: apagar
         a conta não apaga nada do aparelho, e apagar os dados do aparelho não apaga a conta.</li>
     <li><strong>Apagar um relatório de feedback</strong>: pelo e-mail, com a data e um trecho
         (<a href="#feedback">seção 11</a>).</li>
-    <li><strong>Anúncios</strong> (só no Android): mude a sua resposta de consentimento na própria caixa do Google
-        dentro do jogo, ou zere o identificador de publicidade em
-        <em>Configurações do Android → Google → Anúncios</em>.</li>
+    <li><strong>Anúncios</strong> (no Android e no iPhone): mude a sua resposta de consentimento na própria caixa do
+        Google, que o jogo reabre em Configurações → Conta → <strong>Privacidade dos anúncios</strong> onde essa caixa
+        existe; no Android, apague ou redefina o identificador de publicidade em <em>Configurações do Android →
+        Google → Anúncios</em>; no iPhone, mude a resposta de rastreamento em <em>Ajustes → Privacidade e
+        Segurança → Rastreamento</em>. No Desafio do navegador, quando houver anúncio, use o link
+        <strong>Privacidade e anúncios</strong> no rodapé da página (<a href="#desafio-navegador">seção 2.3</a>).</li>
     <li><strong>Qualquer outro pedido</strong>:
-        <a href="mailto:contact@melbees.games">contact@melbees.games</a>. Respondemos em até 30
-        dias.</li>
+        <a href="mailto:contact@melbees.games">contact@melbees.games</a>. Respondemos em até
+        <strong>15 dias corridos</strong> a contar do recebimento.</li>
   </ul>
   <p><strong>As bases legais.</strong> Executamos o contrato de uso do jogo para fazer o jogo
      funcionar, entregar o que você comprou e manter a sua conta e o ranking (LGPD art. 7º, V; RGPD

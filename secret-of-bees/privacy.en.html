@@ -14,6 +14,31 @@
   <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-14</p>
 
   <!--
+    VERSION 12 = THE AGE OF CONSENT (#816, 2026-12-14): in section 5, the ambiguous "where that limit is higher
+    than ours" gives way to the rule by its value (18 in every country for what rests on consent, above Europe's
+    13 to 16) and names the iPhone's tracking question, the United States paragraph describes what actually
+    happens to a player who answers under 13 (the sign-in required for the Duel and the account data included),
+    and the parents' deletion request also names the account; in section 6, the "18 or over" item says where
+    Google's dialog asks for consent and where it does not appear; in section 15, the "Ads" item no longer says
+    "Android only" (the iPhone and the browser have their own choices since #345 and #488), and the "Any other
+    request" item answers within 15 calendar days of receipt, not 30 (LGPD art. 19, II), and the off-app account
+    deletion is handled without undue delay, within 30 days or sooner where the country's law requires it (the
+    GDPR's month, art. 12(3), is shorter in February), as on the Delete your account page (#857,
+    specs/70-compliance/privacy-and-compliance.md §4). Reviewed by Codex and
+    AGY, without legal counsel. Findings recorded on #816 (specs/70-compliance/consent-age-by-market.md) and #857.
+    No new data is collected.
+    Publish on the orchestrator's word with the Owner's yes; "Last updated" becomes the publication date. May be published together with VERSION 11 (#815) or after it.
+
+    VERSION 11 = RUN REVIEWS AND SUSPENSION (#815, 2026-12-14): in section 9, the paragraph "Reviewing runs
+    and suspending an account" (the record of leaderboard decisions, admin.audit, which today keeps the
+    identifier after the account is deleted, until #856; the notice by e-mail and by in-game message); in
+    section 8, the use of the account's e-mail for that notice; in section 14, the retention of that record and of a case's messages (24 months). Also
+    corrects the raw list of moves: 7 days after the result (Run) or 30 after the date (Daily), kept while in
+    the Run board's Top 10 (leaderboard-v2.md §8), not 60 days. Goes with section 9 of the Terms, "When a rule
+    is broken" (leaderboard-v2.md §12.1). Reviewed by the consultants (Codex and AGY), not by a lawyer.
+    Publish on the Owner's word, with the Terms and after version 10, with an in-game message to everyone the
+    same day (Terms, section 17); "Last updated" becomes the publication date.
+
     VERSION 10 = THE BROWSER AD TURNED ON (#845, 2026-12-14): Google approved the H5 games ads for
     diario.melbees.games on 2026-12-14. The "prepared/off until AdSense approves" sentences (sections 2.3, 5, 6
     and 13) move to the real state: on in the browser Daily at diario.melbees.games, the rewarded ad and the
@@ -511,13 +536,24 @@
         using that information for advertising, which is the only thing we would need an age for.</li>
   </ul>
   <p><strong>On the web Daily, at diario.melbees.games, where ads are on</strong>, the same band applies to both ads. The notice and choices are those of <a href="#browser-ad">section 2.3</a>: without an answer no ad is requested and the Duel continues; no ad is personalized, at any band. The browser does not use Firebase.</p>
-  <p><strong>United States.</strong> We do not knowingly collect personal information from children
-     under 13 for the purposes COPPA restricts. <strong>European Union and United Kingdom.</strong>
-     Some countries set the age at which a teenager can consent alone anywhere between 13 and 16;
-     where that limit is higher than ours, ad personalisation depends on the valid consent described
-     in <a href="#ads">section 6</a>.</p>
+  <p id="consent-age"><strong>The age of consent, country by country.</strong> For online services that
+     rely on consent, the age for independent consent depends on the law and how the data is used. It is
+     13 in the United Kingdom, ranges from 13 to 16 in the European Union and the European Economic Area,
+     and reaches 18 in some places. <strong>For personalised ads our age is 18, in every country</strong>,
+     at or above every fixed age we found. Under 18, or with no answer, no ad is personalised, Google's
+     ad-consent dialog does not appear in the apps and usage analytics keep no identifier, in any country.
+     On the iPhone, Apple may ask about tracking when the game opens, before we ask your age, if your
+     device settings allow it (<a href="#att">section 6</a>). At 18 or over, the apps' ad may be personalised, on the terms of
+     <a href="#ads">section 6</a>; the browser's ad is never personalised.</p>
+  <p><strong>United States.</strong> COPPA protects children under 13. For anyone who answers under 13,
+     or does not answer, the apps' ad is child-directed and carries no advertising identifier, and usage
+     analytics keep no identifier. On Android, crash reports carry an installation identifier at every
+     age (<a href="#analytics">section 10</a>). Sign-in is optional for solo play and required for the
+     Duel; when used, it keeps the account data of <a href="#account">section 8</a> (the e-mail and,
+     with Google, also the name and the photo link). If you are under 13, ask a parent or guardian before
+     you sign in with an account.</p>
   <p>If you are a parent or guardian and believe a child has sent us personal information - through
-     the feedback screen, for instance - write to
+     the feedback screen or by signing in with an account, for instance - write to
      <a href="mailto:contact@melbees.games">contact@melbees.games</a> and we will delete it.</p>
 
   <h2 id="ads">6. Ads</h2>
@@ -538,10 +574,13 @@
         personalisation is off, and <strong>the device's advertising identifier (AAID) is not
         sent</strong>.</li>
     <li><strong>13 to 17:</strong> a <strong>non-personalised</strong> ad.</li>
-    <li><strong>18 or over:</strong> the ad <strong>may</strong> be personalised - and only is if you
-        consent. The consent request is Google's own dialog (<em>User Messaging Platform</em>), shown
-        according to the rules of your country; in the European Union and the United Kingdom nothing
-        is personalised without your consent, and you can change it later through the same dialog.</li>
+    <li><strong>18 or over:</strong> the ad <strong>may</strong> be personalised. In the European Union,
+        the European Economic Area, the United Kingdom and Switzerland, Google's own dialog
+        (<em>User Messaging Platform</em>) asks for your consent first, nothing is personalised without
+        it, and you can change it later through the same dialog (<a href="#rights">section 15</a>).
+        Elsewhere the dialog does not appear; on Android you can limit personalisation by deleting or
+        resetting the advertising identifier in the device's settings, and on the iPhone nothing is
+        personalised without <em>Allow</em> (below).</li>
   </ul>
   <p>For a personalised ad, AdMob receives your device's <strong>advertising identifier</strong> - an
      identifier you can reset or delete yourself in the Android settings, under
@@ -616,11 +655,15 @@
      the leaderboard or to another player, never go into the game's analytics
      (<a href="#analytics">section 10</a>) or ads, and are not sold or shared.
      We see the e-mail and the name in our administration panel, which only we use, and the e-mail
-     also in our internal report (<a href="#accounts-report">below</a>), and nowhere else. The panel lists the
+     also in our internal report (<a href="#accounts-report">below</a>), and nowhere else, except the e-mail we send the account when
+     we suspend it or remove one of its times from the online leaderboard (<a href="#review">section
+     9</a>), which stays in our mailbox for the period of
+     <a href="#retention">section 14</a>. The panel lists the
      accounts that signed in to the game (the e-mail, the name, the dates of creation and last
      sign-in, the leaderboard nickname and whether the account has Premium) so that we can find an
      account when you ask by e-mail to delete it (<a href="delete-account.en.html">Delete your
-     account</a>) or ask for a courtesy Premium, and when we give a courtesy Premium. <strong>All of it is deleted when you delete the account</strong>
+     account</a>) or ask for a courtesy Premium, when we give a courtesy Premium, and to tell the account, at its
+     e-mail, when we suspend it or remove one of its times from the online leaderboard (<a href="#review">section 9</a>). <strong>The panel's data is deleted when you delete the account</strong>
      (<a href="#deletion">section 15</a>). Supabase also keeps a copy of the access record in its own
      technical logs, which it deletes by itself within a few days.</p>
   <p id="accounts-report"><strong>The accounts list in our internal report.</strong> Once a day, a copy
@@ -702,8 +745,10 @@
   <p><strong>What the public sees</strong> is only the best marks of each board: rank, nickname,
      number, portrait and time. <strong>No identification of who played appears there</strong>, neither to other
      players nor to anyone looking from outside.</p>
-  <p>The raw list of moves is deleted <strong>60 days</strong> after submission; the time and the rank
-     stay for as long as your account exists. Our game server <strong>does not store your IP
+  <p>The raw list of moves is deleted after the check: <strong>7 days</strong> after the result, for a
+     Run, and <strong>30 days</strong> after the date, for a Daily Challenge. It is kept while the run
+     waits for the check or a review, and while it is among the 10 best of the Run board, as proof that the
+     time is real. The time and the rank stay, at most, for as long as your account exists. Our game server <strong>does not store your IP
      address</strong> in any table: it uses it in memory, at the instant of the call, to rate-limit
      requests. Google Cloud, which hosts the server as our processor, records each request made to it
      (the IP address, the kind of device, the time and the address called) in a technical log that it
@@ -711,6 +756,14 @@
      attack. One exception: the simple count from Windows and the iPhone (<a href="#counts">section 10.1</a>)
      is not in that log. The sign-in keeps the IP separately, in the account's access record
      (<a href="#account">section 8</a>).</p>
+  <p id="review"><strong>Reviewing runs and suspending an account.</strong> When we review a run or
+     suspend an account from the online leaderboard (Terms of Use, section 9), we keep a record of the
+     decision: the account's opaque identifier, the run, the date, the decision and the reason, without
+     your e-mail or your name. It serves to defend the leaderboard against cheating and to answer a
+     contest. When we suspend an account, we tell it at the account's e-mail, which we find in our panel
+     (<a href="#account">section 8</a>), and, in the apps, with an in-game message addressed to it. When you delete the
+     account, the account and its runs are deleted, but this record stays, with the account's
+     identifier, for as long as the online leaderboard exists (<a href="#retention">section 14</a>).</p>
 
 <h3 id="duel">9.1 The Duel, playing a friend</h3>
 <p>The Duel needs an account (<a href="#account">section 8</a>), because your friend sees your nickname and your face. Both come
@@ -986,8 +1039,9 @@
         (<a href="#account">section 8</a>).</li>
     <li><strong>Account and leaderboard</strong>: for as long as the account exists, including the
         e-mail, the name, the picture link and the access record the sign-in keeps
-        (<a href="#account">section 8</a>). The raw list of moves is deleted after
-        <strong>60 days</strong>. Supabase's technical logs, within a few days; Google Cloud's request
+        (<a href="#account">section 8</a>). The raw list of moves, after 7 or 30
+        days, or while the run is among the 10 best of the Run board (<a href="#leaderboard">section
+        9</a>). Supabase's technical logs, within a few days; Google Cloud's request
         log, after <strong>30 days</strong> (<a href="#leaderboard">section 9</a>).</li>
     <li><strong>The messages of a Duel room</strong>: until the room ends, in about 30 minutes at most, and deleted at once; a public room's entry in the list, up to 90 seconds after its last renewal (<a href="#duel">section 9.1</a>).</li>
     <li><strong>The copy of the accounts list in the internal report</strong>: each copy replaces the one
@@ -999,11 +1053,18 @@
         <strong>The Microsoft Store ID key</strong>: until it expires, in 30 days unless renewed, and
         never beyond the account (<a href="#windows">section 2.1</a>).</li>
     <li><strong>Feedback reports</strong>: at most <strong>24 months</strong>.</li>
+    <li><strong>The messages of a leaderboard case</strong> (the notice of a suspension or of a removed time,
+        the contest and the answer): at most <strong>24 months</strong> after the case's last message, to
+        answer a new contest or complaint about it (<a href="#review">section 9</a>).</li>
     <li><strong>Analytics (Firebase)</strong>: <strong>2 months</strong>. <strong>Crash reports
         (Crashlytics)</strong>: <strong>90 days</strong> (<a href="#analytics">section 10</a>).</li>
     <li><strong>Purchase audit record</strong>: kept as a defence against fraud, and
         <strong>without the account identifier</strong> from the moment you delete your account
         (<a href="#deletion">section 15</a>).</li>
+    <li><strong>Record of leaderboard decisions</strong> (run reviews and suspensions): for as long as
+        the online leaderboard exists, to defend it against cheating and to answer contests. It stays
+        after you delete the account too, with the account's opaque identifier, without e-mail or name
+        (<a href="#review">section 9</a>).</li>
   </ul>
 
   <h2 id="rights">15. Your rights, and how to use them</h2>
@@ -1025,18 +1086,22 @@
         account's copy in our internal report leaves within 2 days at most
         (<a href="#accounts-report">section 8</a>). Without
         the game installed, use the
-        <a href="delete-account.en.html">Delete your account</a> page, and we act within
-        <strong>30 days</strong>. <strong>These are two different actions</strong>: deleting the
+        <a href="delete-account.en.html">Delete your account</a> page, and we act without
+        undue delay, within <strong>30 days</strong>, or sooner where the law of your country requires it.
+        <strong>These are two different actions</strong>: deleting the
         account erases nothing on the device, and deleting the device data erases nothing on the
         account.</li>
     <li><strong>Delete a feedback report</strong>: by e-mail, with the date and an excerpt
         (<a href="#feedback">section 11</a>).</li>
-    <li><strong>Ads</strong> (Android only): change your consent answer in Google's own dialog inside the game, or
-        reset the advertising identifier under
-        <em>Android Settings → Google → Ads</em>.</li>
+    <li><strong>Ads</strong> (Android and iPhone): change your consent answer in Google's own dialog, which the game
+        reopens at Settings → Account → <strong>Ad privacy</strong> where the dialog exists; on Android, delete or
+        reset the advertising identifier under <em>Android Settings → Google → Ads</em>; on the iPhone, change the
+        tracking answer under <em>Settings → Privacy &amp; Security → Tracking</em>. On the browser Daily, when it
+        shows ads, use the <strong>Privacy and ads</strong> link in the page footer
+        (<a href="#browser-daily">section 2.3</a>).</li>
     <li><strong>Any other request</strong>:
-        <a href="mailto:contact@melbees.games">contact@melbees.games</a>. We answer within 30
-        days.</li>
+        <a href="mailto:contact@melbees.games">contact@melbees.games</a>. We answer within
+        <strong>15 calendar days</strong> of receiving it.</li>
   </ul>
   <p><strong>The legal bases.</strong> We perform the contract of using the game in order to make the
      game work, deliver what you bought, and keep your account and the leaderboard (LGPD art. 7 V;

@@ -41,17 +41,31 @@
     CORTESIA (09/10/2026, premium-cortesia): a seção 5 tem o Premium de cortesia, e a
     política tem a linha do e-mail que o acha. A frase dos tempos em "Quando a assinatura
     deixa de estar ativa" foi corrigida para a regra do lapso (leaderboard-v2.md §9: os
-    tempos saem do ranking online), que a cortesia segue. Publicar estas três mudanças só
+    tempos saem do ranking global das categorias), que a cortesia segue. Publicar estas três mudanças só
     depois do sim do Owner a elas (OWNER-DECIDED premium-cortesia/texto-termos), e com o
     servidor que conhece a cortesia no ar (0024).
 
     A v1 não tinha âncoras (id). As âncoras abaixo são novas e seguem os nomes da política.
+
+    QUANDO UMA REGRA É QUEBRADA (#815, 14/12/2026): na seção 9, depois de "Jogo limpo", o fluxo de
+    revisão, suspensão do ranking online, aviso, contestação e reversão que o painel admin já faz
+    (leaderboard-v2.md §12.1). Não promete restaurar os tempos removidos: a #853 acrescenta essa frase
+    quando o código existir. Revisado pelos consultores (Codex e AGY), não por um advogado. Publicar na
+    palavra do Owner, junto com a versão 11 da política, com um recado a todos no mesmo dia (seção 17); a
+    data de "Última atualização" passa a ser a da publicação.
 
     ANÚNCIO DO NAVEGADOR LIGADO (#845, 14/12/2026): o Google aprovou os anúncios de jogos H5 para
     diario.melbees.games. As frases "preparado/desligado até a aprovação do AdSense" das seções 6 e 9.1
     passam ao estado real: ligado em diario.melbees.games; em daily.melbees.games ainda sem anúncio até a
     aprovação do Google (#846). Publicar na palavra do Owner, junto com a versão 10 da política e antes da
     pasta com --adsense; a data de "Última atualização" passa a ser a da publicação.
+
+    RANKING DO DIÁRIO DE TODA CONTA (#857, 14/12/2026): o Owner escolheu a opção A, o ranking do Desafio
+    diário continua aberto a toda conta, com ou sem Premium, como o servidor já faz (leaderboard-v2.md §1,
+    daily-challenge.md §4.2, #400, #424, #426). As seções 2.1, 5 e 9 deixam de chamar o ranking do Diário de
+    benefício do Premium: o Premium dá o ranking global das categorias, e o fim da assinatura não tira os
+    tempos do Diário (leaderboard-v2.md §9). Nada muda no servidor nem no app. Lido por um consultor de
+    outra família, não por um advogado. Publicar junto com a #815; a data passa a ser a da publicação.
   -->
 
   <p>Estes Termos de Uso (“Termos”) regem o uso do jogo <strong>Melbees: The Secret of Bees</strong>
@@ -90,7 +104,7 @@
         <a href="#conta">4</a> e <a href="#ranking">9</a>), com a mesma conta do Android. O seu
         progresso não acompanha a conta: ele fica em cada aparelho (<a href="#gratis">seção 3</a>). O
         Premium no Windows dá os quatro benefícios da <a href="#premium">seção 5</a>, com o ranking
-        online. O
+        global das categorias. O
         teste grátis, a renovação e o cancelamento seguem o que a Microsoft Store informa. Em
         Configurações → Conta, <strong>Gerenciar assinatura</strong> abre a página de serviços e
         assinaturas da sua conta Microsoft.</li>
@@ -169,8 +183,9 @@
      tudo o que a <a href="#gratis">seção 3</a> lista continua gratuito. Enquanto a assinatura está
      ativa, ela dá quatro benefícios:</p>
   <ul>
-    <li><strong>Ranking online</strong>: o ranking global de cada categoria e o do Desafio diário
-        (<a href="#ranking">seção 9</a>).</li>
+    <li><strong>Ranking global</strong>: o ranking global de cada categoria
+        (<a href="#ranking">seção 9</a>). O ranking do Desafio diário não depende do Premium: ele é
+        aberto a toda conta, com ou sem assinatura.</li>
     <li><strong>Categorias Premium</strong>: as categorias marcadas como Premium ficam abertas.</li>
     <li><strong>Todas as skins e temas</strong>: são visuais e não mudam nada no jogo.</li>
     <li><strong>Continues grátis</strong>: um continue grátis de 5 Pétalas por Run e um por Desafio
@@ -213,10 +228,12 @@
     <li>as categorias Premium, as skins e os temas <strong>voltam a ficar bloqueados</strong>, e você
         volta ao conjunto gratuito. Uma skin equipada deixa de aparecer, mas o registro dela não é
         apagado;</li>
-    <li>o ranking online deixa de valer para você: você volta aos tempos locais. Os tempos que você
-        enviou ao ranking online saem dele, porque ele mostra os tempos de quem tem o Premium ativo, e
-        não voltam se você voltar a ter o Premium; nenhum tempo novo é aceito no ranking online até
-        lá;</li>
+    <li>o ranking global das categorias deixa de valer para você: nas categorias, você volta aos tempos
+        locais. Os tempos que você enviou ao ranking global saem dele, porque ele mostra os tempos de quem
+        tem o Premium ativo, e não voltam se você voltar a ter o Premium; nenhum tempo novo é aceito no
+        ranking global até lá;</li>
+    <li>o ranking do Desafio diário não muda: os tempos que você colocou nele ficam, e você continua
+        entrando nele com a sua conta;</li>
     <li><strong>continua com você</strong>: tudo o que está no aparelho e tudo o que você já
         conquistou, como os melhores tempos, as façanhas, os segredos descobertos e as
         configurações.</li>
@@ -292,9 +309,11 @@
   <ul>
     <li><strong>O ranking local é grátis para todos</strong>: os seus 10 melhores tempos de cada
         quadro ficam no aparelho.</li>
-    <li><strong>O ranking online é um benefício do Premium</strong>: o ranking global de cada
-        categoria e o do Desafio diário. Para enviar tempos e ver a sua posição, você entra com a
-        conta Google.</li>
+    <li><strong>Há dois rankings online.</strong> O <strong>do Desafio diário é aberto a toda
+        conta</strong>, com ou sem Premium: para colocar o seu tempo nele, você entra com a sua conta
+        (<a href="#conta">seção 4</a>), nos aplicativos ou na web. O <strong>ranking global de cada
+        categoria é um benefício do Premium</strong> (<a href="#premium">seção 5</a>): para enviar tempos
+        e ver a sua posição nele, você entra com a sua conta e precisa do Premium ativo.</li>
     <li>No ranking online você aparece com <strong>um apelido montado com peças do jogo</strong>: um
         personagem e um sobrenome que você escolhe em listas fechadas e um número da sua conta que
         nunca muda, com um retrato que você escolhe entre os personagens do jogo. Não há campo de
@@ -308,6 +327,44 @@
      dados que ele envia, usar programas para jogar por você ou para inventar uma partida, nem
      aproveitar falhas do jogo para conseguir um tempo. <strong>Podemos remover resultados que
      quebrem estas regras.</strong></p>
+  <p id="regra-quebrada"><strong>Quando uma regra é quebrada.</strong> Quem decide é uma pessoa da nossa
+     equipe, caso a caso, depois de rever as partidas. Nenhum sistema suspende uma conta sozinho, e na
+     dúvida a decisão é a favor do jogador.</p>
+  <ul>
+    <li><strong>Um tempo.</strong> Uma partida que o servidor não consegue confirmar é recusada. Um tempo
+        muito rápido pode ficar em análise antes de entrar no ranking. Na revisão, podemos aprovar,
+        recusar ou remover um tempo. A tela Envio de tempos mostra o estado das suas últimas partidas
+        enviadas, e quando removemos um tempo que estava no ranking online avisamos também no e-mail da
+        conta.</li>
+    <li><strong>A conta.</strong> Se as partidas mostram que a conta alterou o jogo, o aplicativo ou os
+        dados enviados, ou usou de propósito e repetidamente uma falha do jogo para conseguir tempos,
+        podemos suspender a conta do ranking online. Nunca suspendemos uma conta só por um tempo rápido,
+        nem por um erro que possa ter vindo de uma versão antiga ou de uma falha do próprio jogo.</li>
+    <li><strong>O que a suspensão faz.</strong> Os tempos da conta saem do ranking online, o do Desafio
+        diário incluído, e nenhum tempo novo da conta entra nele; as partidas jogadas durante a suspensão
+        ficam só no ranking local. A suspensão não tem data para acabar: ela termina quando nós a
+        retiramos, por exemplo ao aceitar uma contestação. Todo o resto continua igual: os modos, o
+        ranking local e o Duelo.</li>
+    <li><strong>O aviso.</strong> Quando suspendemos uma conta, avisamos por e-mail, no endereço da conta,
+        com as partidas, o que encontramos nelas, a regra quebrada e como contestar, e também por um
+        recado no jogo, nos aplicativos.</li>
+    <li><strong>Se você assina o Premium,</strong> a suspensão tira só o ranking online. A assinatura
+        continua ativa, com os outros benefícios da <a href="#premium">seção 5</a>, e continua sendo
+        renovada e cobrada até você cancelar. Você pode cancelá-la quando quiser na loja em que assinou.
+        O reembolso segue as regras dessa loja e a lei (<a href="#compras">seção 7</a>), e os seus
+        direitos de consumidor continuam valendo (<a href="#consumidor">seção 18</a>).</li>
+    <li><strong>Contestar.</strong> Se você acha que um tempo foi removido ou recusado na revisão, ou que a
+        sua conta foi suspensa, por engano, escreva para <a href="mailto:contact@melbees.games">contact@melbees.games</a>, sem
+        custo, com o seu apelido e o número do ranking, ou com o e-mail da conta. Um pai, mãe ou
+        responsável pode escrever pelo jogador. Confirmamos na hora que recebemos, e uma pessoa revê o
+        caso e responde em até 5 dias. A decisão e os detalhes do caso vão só para o e-mail da conta; se
+        ele não recebe mensagens, mandamos à conta, por recado no jogo, um código de uso único, e
+        respondemos a quem nos escrever com ele.</li>
+    <li><strong>Se a contestação de uma suspensão for aceita,</strong> retiramos a suspensão, e a conta
+        volta a colocar tempos novos no ranking online.</li>
+    <li>Cada decisão sobre um tempo ou uma conta fica registrada no nosso servidor, com a data e o
+        motivo (<a href="privacy.pt-BR.html#revisao">Política de Privacidade, seção 9</a>).</li>
+  </ul>
 
   <h3 id="duelo-web">9.1 O Duelo no Desafio diário da web</h3>
   <p>O Duelo é gratuito nos endereços diario.melbees.games e daily.melbees.games, com conta, cartão de jogador e conexão. Não há conversa, texto livre, foto nem voz. O serviço <code>rooms.melbees.games</code> recebe o cartão, as jogadas, as cartas escolhidas e sinais de conexão para repassá-los ao outro jogador. Apaga as mensagens quando a sala acaba, em cerca de 30 minutos no máximo; a lista pública expira em até 90 segundos da última renovação. A <a href="privacy.pt-BR.html#duelo">Política de Privacidade, seção 9.1</a>, explica os dados e a verificação Cloudflare Turnstile para criar a sala.</p>
