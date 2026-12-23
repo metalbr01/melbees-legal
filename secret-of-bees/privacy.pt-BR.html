@@ -11,9 +11,23 @@
   <p class="lang"><a href="privacy.en.html">English</a> · <strong>Português</strong></p>
 
   <h1>Política de Privacidade - Melbees: The Secret of Bees</h1>
-  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 14/12/2026</p>
+  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 22/12/2026</p>
 
   <!--
+    VERSÃO 13 = O QUE FICA SEM CONSENTIMENTO NA EUROPA, A CONTA SEM NOME E FOTO, E A COPPA POR ESCRITO (#859,
+    14/12/2026): na seção 6, o pedido de 13 a 17 vai como o de criança (sem AAID nem IDFA, classificação mais baixa), no Android e no iPhone; na seção 8,
+    o Supabase deixa de guardar o nome e o link da foto do Google (a migração 0046) e a cópia da lista de contas no
+    relatório interno deixa de levar o e-mail (tools/accounts.mjs), o painel acha a conta pelo e-mail ou pelo
+    apelido; na seção 10, o adulto na União Europeia, no Espaço Econômico Europeu, no Reino Unido e na Suíça fica
+    sem o identificador do Firebase Analytics, e, como o jogo não sabe com segurança onde você está, isso vale para
+    todos (na seção 5, a faixa serve só ao anúncio); na seção 14, a retenção sem o nome e a foto e o parágrafo da COPPA
+    (16 CFR 312.10); na seção 15, a exclusão sem o nome e a foto; na seção 16, o programa de segurança por escrito
+    (16 CFR 312.8). Para revisão por dois consultores (Codex e Kiro), sem parecer jurídico, com o resultado na #859 (specs/70-compliance/consent-age-by-market.md §3.1,
+    §4; specs/70-compliance/coppa-security-and-retention.md). Nenhum dado novo é coletado. PUBLICAR SÓ DEPOIS de a
+    0046 estar aplicada em produção, de a carga de contas sem e-mail ter substituído a tabela do
+    relatório e de as versões do Android, do iPhone e do Windows com a #859 estarem nas lojas (o pedido na #859), na palavra do orquestrador com o sim do Owner, junto da VERSÃO 11 e da VERSÃO 12 ou
+    depois delas; a data de "Última atualização" passa a ser a da publicação.
+
     VERSÃO 12 = A IDADE DE CONSENTIMENTO (#816, 14/12/2026): na seção 5, a frase ambígua "onde esse limite for
     maior que o nosso" dá lugar à regra pelo seu valor (18 anos em todos os países para o que depende de
     consentimento, acima das idades de 13 a 16 da Europa) e cita a pergunta de rastreamento do iPhone, o parágrafo
@@ -523,9 +537,8 @@
     <li><strong>Pular não bloqueia nada.</strong> Você continua jogando e continua ganhando a pétala
         do anúncio; a faixa fica desconhecida, e uma faixa desconhecida recebe
         <strong>o tratamento mais restrito</strong>, o mesmo de uma criança.</li>
-    <li><strong>A faixa serve para duas coisas, as duas no seu aparelho</strong>: escolher o
-        tratamento do pedido de anúncio (<a href="#anuncios">seção 6</a>) e decidir se as análises
-        podem guardar um identificador de instalação, o que só acontece com 18 ou mais
+    <li><strong>A faixa serve para uma coisa só, no seu aparelho</strong>: escolher o
+        tratamento do pedido de anúncio (<a href="#anuncios">seção 6</a>). As análises não dependem dela
         (<a href="#analises">seção 10</a>). Os relatórios de falha não dependem dela: são enviados
         para todos. Ela <strong>não</strong> entra em
         nenhuma estatística, <strong>não</strong> vai para nenhum servidor nosso nem do Google,
@@ -552,8 +565,7 @@
      identificador de publicidade, e as análises de uso não guardam identificador. No Android, os
      relatórios de falha levam um identificador de instalação em todas as idades
      (<a href="#analises">seção 10</a>). O login é opcional no jogo solo e obrigatório no Duelo; quando
-     usado, guarda os dados de conta da <a href="#conta">seção 8</a> (o e-mail e, com o Google, também o
-     nome e o link da foto). Se você tem menos de 13 anos, peça a um pai, mãe ou responsável antes de
+     usado, guarda os dados de conta da <a href="#conta">seção 8</a> (o e-mail, sem o nome nem a foto). Se você tem menos de 13 anos, peça a um pai, mãe ou responsável antes de
      entrar com uma conta.</p>
   <p>Se você é pai, mãe ou responsável e acredita que uma criança nos enviou dados pessoais - pela
      tela de feedback ou entrando com uma conta, por exemplo -, escreva para
@@ -576,7 +588,9 @@
         pedido é marcado como <em>dirigido a crianças</em>, o anúncio é limitado à classificação
         mais baixa, a personalização é desligada e <strong>o identificador de publicidade do
         aparelho (AAID) não é enviado</strong>.</li>
-    <li><strong>13 a 17:</strong> anúncio <strong>não personalizado</strong>.</li>
+    <li><strong>13 a 17:</strong> anúncio <strong>não personalizado</strong>, pedido do mesmo jeito que o de quem tem
+        menos de 13: marcado como <em>dirigido a crianças</em>, na classificação mais baixa e
+        <strong>sem o identificador de publicidade</strong>.</li>
     <li><strong>18 ou mais:</strong> o anúncio <strong>pode</strong> ser personalizado. Na União
         Europeia, no Espaço Econômico Europeu, no Reino Unido e na Suíça, a caixa do próprio Google
         (<em>User Messaging Platform</em>) pede antes o seu consentimento, nada é personalizado sem
@@ -596,7 +610,8 @@
      <strong>identificador de publicidade (IDFA)</strong> do iPhone; com <em>Pedir ao App para Não
      Rastrear</em> o iOS não o entrega a ninguém, e nada é personalizado. As faixas acima continuam valendo: abaixo de 13
      anos nenhum identificador é enviado, qualquer que seja a escolha, e de 13 a 17 o anúncio nunca é
-     personalizado. Você pode mudar a resposta a
+     personalizado, e o pedido de 13 a 17 vai como o de criança, que não envia o identificador mesmo com
+     <em>Permitir</em>. Você pode mudar a resposta a
      qualquer momento nos <em>Ajustes → Privacidade e Segurança → Rastreamento</em> do iPhone. O jogo
      mostra o anúncio e dá a pétala do mesmo jeito em qualquer caso e, como no Android, nós nunca
      recebemos o identificador.</p>
@@ -647,21 +662,21 @@
   <ul>
     <li><strong>um identificador opaco da conta</strong>, uma sequência de caracteres sem significado.
         É só ele que o jogo e o ranking usam para reconhecer você;</li>
-    <li>o <strong>endereço de e-mail</strong> da sua conta Google, e o <strong>nome</strong> e o
-        <strong>link da foto do perfil</strong> que o Google envia junto (a foto fica no Google; o
-        Supabase guarda só o link);</li>
+    <li>o <strong>endereço de e-mail</strong> da sua conta Google. O Google envia junto o
+        <strong>nome</strong> e o <strong>link da foto do perfil</strong>, mas o Supabase os descarta antes de
+        guardar: nem o nome nem a foto ficam com a conta;</li>
     <li>a data em que a conta foi criada e a do último login;</li>
     <li>para a segurança da conta, o <strong>endereço IP</strong> e o <strong>tipo de aparelho e de
         navegador</strong> de cada login e de cada renovação da sessão, num registro de acesso.</li>
   </ul>
-  <p>O jogo não lê nada disso além do identificador. O seu nome, o seu e-mail e a sua foto nunca
-     aparecem no ranking nem para outro jogador, não entram nas análises do jogo
-     (<a href="#analises">seção 10</a>) nem em anúncios, e não são
-     vendidos nem compartilhados. Nós vemos o e-mail e o nome no nosso painel de administração, que
-     só nós usamos, e o e-mail também no nosso relatório interno (<a href="#relatorio-contas">abaixo</a>),
-     e em nenhum outro lugar, fora o e-mail que mandamos à conta quando suspendemos a conta ou removemos um
+  <p>O jogo usa só o identificador; o e-mail aparece apenas em Configurações, para dizer qual conta
+     está conectada, e não é gravado no aparelho. O seu e-mail nunca
+     aparece no ranking nem para outro jogador, não entra nas análises do jogo
+     (<a href="#analises">seção 10</a>) nem em anúncios, e não é
+     vendido nem compartilhado. Nós vemos o e-mail no nosso painel de administração, que
+     só nós usamos, e em nenhum outro lugar, fora o e-mail que mandamos à conta quando suspendemos a conta ou removemos um
      tempo dela do ranking online (<a href="#revisao">seção 9</a>), que fica na nossa caixa de e-mail pelo prazo
-     da <a href="#retencao">seção 14</a>. O painel lista as contas que entraram no jogo (o e-mail, o nome, as datas de
+     da <a href="#retencao">seção 14</a>. O painel lista as contas que entraram no jogo (o e-mail, as datas de
      criação e do último login, o apelido do ranking e se a conta tem Premium) para acharmos uma
      conta quando você pede por e-mail para apagá-la (<a href="delete-account.pt-BR.html">Apagar sua
      conta</a>) ou pede uma cortesia do Premium, quando damos uma cortesia do Premium, e para avisar a conta, no
@@ -671,10 +686,10 @@
   <p id="relatorio-contas"><strong>A lista de contas no nosso relatório interno.</strong> Uma vez por dia,
      uma cópia dessa lista vai para um relatório interno nosso, no Google Cloud (BigQuery), que também
      só nós vemos, para sabermos quantas contas o jogo tem, em que plataforma e quando elas voltaram a
-     entrar. A cópia leva só o e-mail, as datas de criação e do último login, como você entrou (Google
-     ou Apple), a loja da assinatura, se houver, e se a conta é uma das nossas (da equipe ou da
-     família), para não contarmos essas como jogadores; não leva o nome, a foto, o apelido nem o
-     registro de acesso. Cada cópia substitui a anterior e se apaga sozinha em <strong>2 dias</strong>,
+     entrar. A cópia <strong>não leva o e-mail</strong> nem nenhum identificador da conta: leva só as datas de
+     criação e do último login, como você entrou (Google ou Apple), a loja da assinatura, se houver, e se a conta é
+     uma das nossas (da equipe ou da família), para não contarmos essas como jogadores; também não leva o apelido nem
+     o registro de acesso. Cada cópia substitui a anterior e se apaga sozinha em <strong>2 dias</strong>,
      então uma conta apagada sai do relatório em no máximo 2 dias. A lista e a cópia não vão para as
      análises do jogo, não são cruzadas com elas e não são usadas para mais nada.</p>
   <p id="apple"><strong>Entrar com a Apple, no iPhone.</strong> No iPhone você pode entrar também
@@ -696,7 +711,7 @@
      ocultou o e-mail, você junta pelo próprio jogo. No nosso painel, achamos a conta pelo e-mail
      de qualquer uma das duas.</p>
   <p><strong>Premium de cortesia.</strong> Para dar ou renovar uma cortesia do Premium, achamos a
-     conta no nosso painel de administração, pelo e-mail, pelo nome ou pelo apelido; se você nos
+     conta no nosso painel de administração, pelo e-mail ou pelo apelido; se você nos
      mandou o e-mail da sua conta Google, ele serve só para isso. A cortesia não guarda o e-mail: guardamos só
      o início, o fim e o motivo dela, ligados ao identificador opaco da conta, e apagamos isso quando
      você apaga a conta. A mensagem em que você nos mandou o e-mail fica no nosso e-mail, como
@@ -810,16 +825,12 @@
      início ou o fim de uma assinatura. Os acontecimentos são os mesmos para todo jogador. Junto vão
      os dados técnicos padrão desses serviços: o modelo do aparelho, a versão do sistema, o país e o
      idioma.</p>
-  <p><strong>O que muda com a idade, e só isto.</strong> Antes do primeiro anúncio, o jogo pergunta a
-     sua idade (seção 6) e guarda só a faixa.</p>
-  <ul>
-    <li><strong>Se você não respondeu, pulou, ou respondeu menos de 18</strong>: os acontecimentos vão
-        <strong>sem nenhum identificador</strong>. O Firebase Analytics funciona no modo de
-        consentimento com todo armazenamento negado, então não envia com eles identificador do
-        aparelho ou da instalação.</li>
-    <li><strong>Se você respondeu 18 ou mais</strong>: o Firebase Analytics guarda um identificador por
-        instalação, gerado por ele e que desaparece quando você desinstala o jogo.</li>
-  </ul>
+  <p><strong>A idade não muda as análises.</strong> Qualquer que seja a sua resposta à pergunta de idade
+     (seção 6), e tendo você respondido ou não, os acontecimentos vão <strong>sem nenhum identificador</strong>:
+     o Firebase Analytics funciona no modo de consentimento com todo armazenamento negado, então não envia com eles
+     identificador do aparelho ou da instalação. Até a versão do jogo que trouxe esta mudança, quem respondia 18 ou
+     mais tinha um identificador por instalação; na primeira abertura depois de atualizar, o Firebase ainda pode
+     usá-lo por um instante, antes de o jogo negar o armazenamento, e depois nunca mais.</p>
   <p><strong>Os relatórios de falha são iguais para todos.</strong> Qualquer que seja a sua idade, e
      tendo você respondido ou não, quando o jogo falha o Crashlytics envia um relatório de falha: a
      pilha de execução do erro, o estado do jogo naquele momento e os dados técnicos do aparelho
@@ -827,7 +838,7 @@
      instalação</strong>, feito de um número aleatório que o próprio Crashlytics gera e do número de
      instalação do Firebase; ele identifica esta instalação do jogo, e não você. Não leva nome,
      e-mail, texto que você escreveu nem a sua faixa de idade.</p>
-  <p>A sua faixa de idade decide o que as análises guardam no seu aparelho e não é enviada.
+  <p>A sua faixa de idade não é enviada.
      <strong>Configurações → Apagar meus dados</strong> também chega ao Firebase: para na hora de mandar ao
      Crashlytics as falhas do jogo, apaga o número de instalação do Firebase (no aparelho e nos
      servidores do Firebase), nega de novo todo armazenamento e apaga do aparelho os dados de análise,
@@ -841,7 +852,8 @@
      e você pode tentar de novo. Depois disso o jogo volta a tratar você como quem não respondeu.</p>
   <p><strong>O que isso não apaga.</strong> O que já tinha sido enviado continua no Google, ligado a
      identificadores que não existem mais no seu aparelho, e é apagado pelo prazo de guarda: <strong>2
-     meses</strong> para os dados de análise e <strong>90 dias</strong> para os relatórios de falha.</p>
+     meses</strong> para os dados de análise e, para os relatórios de falha, <strong>90 dias</strong>, quando o Google
+     começa a apagá-los.</p>
 
   <h3 id="contagens">10.1 Windows e iPhone: contagens simples, sem identificador</h3>
   <p>As versões para Windows e para iPhone não usam o Firebase. Elas só contam, no nosso servidor, alguns
@@ -1050,8 +1062,8 @@
     <li><strong>No aparelho</strong>: até você apagar ou desinstalar o jogo. A sessão da conta, até você
         sair da conta (<a href="#conta">seção 8</a>). A resposta do servidor sobre o Premium da conta,
         até uma resposta nova a substituir ou até você sair da conta (<a href="#conta">seção 8</a>).</li>
-    <li><strong>Conta e ranking</strong>: enquanto a conta existir, inclusive o e-mail, o nome, o link
-        da foto e o registro de acesso que o login guarda (<a href="#conta">seção 8</a>). A lista de
+    <li><strong>Conta e ranking</strong>: enquanto a conta existir, inclusive o e-mail e o registro de acesso
+        que o login guarda (<a href="#conta">seção 8</a>). A lista de
         jogadas crua, em 7 ou 30 dias, ou enquanto a partida estiver entre as 10 melhores do quadro do
         Run (<a href="#ranking">seção 9</a>). Os registros técnicos do Supabase, em poucos
         dias; o registro de pedidos do Google Cloud, em <strong>30 dias</strong>
@@ -1070,7 +1082,7 @@
         contestação e a resposta): no máximo <strong>24 meses</strong> depois da última mensagem do caso,
         para responder a uma nova contestação ou reclamação sobre ele (<a href="#revisao">seção 9</a>).</li>
     <li><strong>Análises (Firebase)</strong>: <strong>2 meses</strong>. <strong>Relatórios de falha
-        (Crashlytics)</strong>: <strong>90 dias</strong> (<a href="#analises">seção 10</a>).</li>
+        (Crashlytics)</strong>: <strong>90 dias</strong>, quando o Google começa a apagá-los (<a href="#analises">seção 10</a>).</li>
     <li><strong>Registro de auditoria da compra</strong>: mantido para defesa contra fraude, e
         <strong>sem o identificador da conta</strong> a partir do momento em que você apaga a conta
         (<a href="#exclusao">seção 15</a>).</li>
@@ -1079,6 +1091,14 @@
         também depois que você apaga a conta, com o identificador opaco dela, sem e-mail nem nome
         (<a href="#revisao">seção 9</a>).</li>
   </ul>
+  <p id="retencao-criancas"><strong>Dados de crianças (COPPA, Estados Unidos).</strong> De quem respondeu menos de
+     13, ou não respondeu, guardamos só o que a lista acima diz, para as mesmas finalidades: fazer o jogo funcionar
+     (o progresso, no aparelho), corrigir falhas (os relatórios de falha, que o Google começa a apagar depois de 90 dias), medir se o jogo funciona (as
+     análises sem identificador, 2 meses), responder a quem nos escreveu (o feedback, no máximo 24 meses) e, se a
+     criança entrar com uma conta, manter a conta, o ranking e o Duelo enquanto a conta existir, até ela ser apagada
+     pelo jogo, pela página <a href="delete-account.pt-BR.html">Apagar sua conta</a> ou a pedido dos pais
+     (<a href="#criancas">seção 5</a>). Não guardamos nada disso por mais tempo do que essa finalidade precisa, e
+     apagamos pelos mesmos caminhos. Este é o resumo publicado da nossa política de retenção por escrito.</p>
 
   <h2 id="direitos">15. Seus direitos, e como exercê-los</h2>
   <p>A LGPD assegura a você, entre outros, os direitos de confirmação, acesso, correção,
@@ -1093,7 +1113,7 @@
         conta. Não alcança a conta, nem as contagens simples já enviadas (<a href="#contagens">seção
         10.1</a>): são totais que não ligam a ninguém, então não há o que localizar para uma pessoa.</li>
     <li><strong>Apagar a conta</strong>: Configurações → Conta → <strong>Apagar minha conta</strong>, que
-        apaga na hora a conta (com o e-mail, o nome, o link da foto e o registro de acesso que o login
+        apaga na hora a conta (com o e-mail e o registro de acesso que o login
         guarda), o apelido, o retrato, as partidas enviadas ao ranking e o vínculo da assinatura (no Windows, com a chave de ID da Microsoft Store); a cópia da conta no nosso relatório interno sai em no máximo 2 dias (<a href="#relatorio-contas">seção 8</a>). Sem o jogo
         instalado, use a página <a href="delete-account.pt-BR.html">Apagar sua conta</a>, e nós
         atendemos sem demora injustificada, em até <strong>30 dias</strong>, ou antes, se a lei do seu país pedir menos.
@@ -1125,7 +1145,9 @@
      planilha de feedback é restrito a nós. Nenhum sistema é perfeito, e não podemos prometer
      segurança absoluta. Não guardamos senha nenhuma sua nem dado de pagamento, e o servidor do jogo não
      guarda o seu endereço IP, o que reduz bastante o que um incidente poderia expor. O que o login
-     guarda da sua conta está na <a href="#conta">seção 8</a>.</p>
+     guarda da sua conta está na <a href="#conta">seção 8</a>. Mantemos um programa de segurança da informação
+     por escrito, com uma pessoa responsável, uma avaliação de riscos pelo menos uma vez por ano e as proteções
+     que ela pede, que vale também para os dados de crianças.</p>
 
   <h2>17. Alterações nesta política</h2>
   <p>Podemos atualizar esta política; a data de “Última atualização” mudará e, para alterações

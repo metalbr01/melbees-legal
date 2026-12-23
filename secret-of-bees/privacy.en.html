@@ -11,9 +11,24 @@
   <p class="lang"><strong>English</strong> · <a href="privacy.pt-BR.html">Português</a></p>
 
   <h1>Privacy Policy - Melbees: The Secret of Bees</h1>
-  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-14</p>
+  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-22</p>
 
   <!--
+    VERSION 13 = WHAT STAYS WITHOUT CONSENT IN EUROPE, THE ACCOUNT WITHOUT NAME AND PICTURE, AND COPPA IN WRITING
+    (#859, 2026-12-14): in section 6, the 13 to 17 request goes as a child's (no AAID or IDFA, the lowest rating), on Android and the iPhone; in
+    section 8, Supabase stops keeping Google's name and picture link (migration 0046) and the copy of the accounts
+    list in the internal report stops carrying the e-mail (tools/accounts.mjs), the panel finds an account by
+    e-mail or nickname; in section 10, an adult in the European Union, the European Economic Area, the United Kingdom
+    and Switzerland gets no Firebase Analytics identifier, and since the game cannot reliably tell where you are,
+    that holds for everyone (in section 5, the band serves the ad only); in section 14, retention without name and picture and the
+    COPPA paragraph (16 CFR 312.10); in section 15, deletion without name and picture; in section 16, the written
+    security program (16 CFR 312.8). For review by two consultants (Codex and Kiro), with no legal opinion, the result
+    on #859 (specs/70-compliance/consent-age-by-market.md §3.1, §4; specs/70-compliance/coppa-security-and-retention.md).
+    No new data is collected. PUBLISH ONLY AFTER 0046 is applied in production, the e-mail-free accounts
+    load has replaced the report's table and the Android, iPhone and Windows builds carrying #859 are in the stores
+    (the request on #859), on the orchestrator's word with the Owner's yes,
+    together with VERSION 11 and VERSION 12 or after them; "Last updated" becomes the publication date.
+
     VERSION 12 = THE AGE OF CONSENT (#816, 2026-12-14): in section 5, the ambiguous "where that limit is higher
     than ours" gives way to the rule by its value (18 in every country for what rests on consent, above Europe's
     13 to 16) and names the iPhone's tracking question, the United States paragraph describes what actually
@@ -523,9 +538,8 @@
     <li><strong>Skipping blocks nothing.</strong> You keep playing and you still get the ad's Petal;
         the band simply stays unknown, and an unknown band gets
         <strong>the most restricted treatment</strong>, the same one a child gets.</li>
-    <li><strong>The band is used for exactly two things, both on your device</strong>: choosing the
-        treatment of the ad request (<a href="#ads">section 6</a>), and deciding whether analytics may
-        keep an installation identifier, which happens only at 18 or over
+    <li><strong>The band is used for one thing only, on your device</strong>: choosing the
+        treatment of the ad request (<a href="#ads">section 6</a>). Analytics do not depend on it
         (<a href="#analytics">section 10</a>). Crash reports do not depend on it: they are sent for
         everyone. It does <strong>not</strong> enter any
         statistic, it does <strong>not</strong> go to any server of ours or of Google's, it does
@@ -549,8 +563,8 @@
      or does not answer, the apps' ad is child-directed and carries no advertising identifier, and usage
      analytics keep no identifier. On Android, crash reports carry an installation identifier at every
      age (<a href="#analytics">section 10</a>). Sign-in is optional for solo play and required for the
-     Duel; when used, it keeps the account data of <a href="#account">section 8</a> (the e-mail and,
-     with Google, also the name and the photo link). If you are under 13, ask a parent or guardian before
+     Duel; when used, it keeps the account data of <a href="#account">section 8</a> (the e-mail, without
+     the name or the picture). If you are under 13, ask a parent or guardian before
      you sign in with an account.</p>
   <p>If you are a parent or guardian and believe a child has sent us personal information - through
      the feedback screen or by signing in with an account, for instance - write to
@@ -573,7 +587,9 @@
         request is marked <em>child-directed</em>, the ad is capped at the lowest content rating,
         personalisation is off, and <strong>the device's advertising identifier (AAID) is not
         sent</strong>.</li>
-    <li><strong>13 to 17:</strong> a <strong>non-personalised</strong> ad.</li>
+    <li><strong>13 to 17:</strong> a <strong>non-personalised</strong> ad, requested the same way as for someone
+        under 13: marked as <em>child-directed</em>, at the lowest rating and <strong>without the advertising
+        identifier</strong>.</li>
     <li><strong>18 or over:</strong> the ad <strong>may</strong> be personalised. In the European Union,
         the European Economic Area, the United Kingdom and Switzerland, Google's own dialog
         (<em>User Messaging Platform</em>) asks for your consent first, nothing is personalised without
@@ -593,7 +609,8 @@
      (IDFA)</strong>; with <em>Ask App Not to Track</em> iOS gives it to no one, and nothing is
      personalised. The bands above
      still apply: under 13 no identifier is sent whatever you choose, and from 13 to 17 the ad is never
-     personalised. You can change the answer at
+     personalised, and the 13 to 17 request goes as a child's, which sends no identifier even with
+     <em>Allow</em>. You can change the answer at
      any time in the iPhone's <em>Settings → Privacy &amp; Security → Tracking</em>. The game shows the
      ad and grants the Petal the same way either way, and, as on Android, we never receive the
      identifier.</p>
@@ -644,22 +661,22 @@
   <ul>
     <li><strong>an opaque account identifier</strong>, a meaningless string. It is the only thing the
         game and the leaderboard use to recognise you;</li>
-    <li>the <strong>e-mail address</strong> of your Google account, and the <strong>name</strong> and the
-        <strong>profile picture link</strong> Google sends with it (the picture stays at Google;
-        Supabase keeps only the link);</li>
+    <li>the <strong>e-mail address</strong> of your Google account. Google sends the <strong>name</strong>
+        and the <strong>profile picture link</strong> with it, but Supabase discards them before storing
+        anything: neither the name nor the picture stays with the account;</li>
     <li>the date the account was created and the date of the last sign-in;</li>
     <li>for the account's security, the <strong>IP address</strong> and the <strong>kind of device and
         browser</strong> of each sign-in and of each session renewal, in an access record.</li>
   </ul>
-  <p>The game reads none of this except the identifier. Your name, e-mail and picture never appear on
-     the leaderboard or to another player, never go into the game's analytics
-     (<a href="#analytics">section 10</a>) or ads, and are not sold or shared.
-     We see the e-mail and the name in our administration panel, which only we use, and the e-mail
-     also in our internal report (<a href="#accounts-report">below</a>), and nowhere else, except the e-mail we send the account when
+  <p>The game uses only the identifier; the e-mail shows only in Settings, to say which account is
+     signed in, and is not stored on the device. Your e-mail never appears on
+     the leaderboard or to another player, never goes into the game's analytics
+     (<a href="#analytics">section 10</a>) or ads, and is not sold or shared.
+     We see the e-mail in our administration panel, which only we use, and nowhere else, except the e-mail we send the account when
      we suspend it or remove one of its times from the online leaderboard (<a href="#review">section
      9</a>), which stays in our mailbox for the period of
      <a href="#retention">section 14</a>. The panel lists the
-     accounts that signed in to the game (the e-mail, the name, the dates of creation and last
+     accounts that signed in to the game (the e-mail, the dates of creation and last
      sign-in, the leaderboard nickname and whether the account has Premium) so that we can find an
      account when you ask by e-mail to delete it (<a href="delete-account.en.html">Delete your
      account</a>) or ask for a courtesy Premium, when we give a courtesy Premium, and to tell the account, at its
@@ -669,10 +686,10 @@
   <p id="accounts-report"><strong>The accounts list in our internal report.</strong> Once a day, a copy
      of that list goes to an internal report of ours, in Google Cloud (BigQuery), which also only we
      see, so that we know how many accounts the game has, on which platform, and when they last signed
-     in. The copy carries only the e-mail, the dates of creation and last sign-in, how you signed in
-     (Google or Apple), the store of the subscription, if any, and whether the account is one of our
-     own (the team's or the family's), so that we do not count those as players; it does not carry the
-     name, the picture, the nickname or the access record. Each copy replaces the one before and
+     in. The copy <strong>does not carry the e-mail</strong> or any identifier of the account: it carries only the
+     dates of creation and last sign-in, how you signed in (Google or Apple), the store of the subscription, if any,
+     and whether the account is one of our own (the team's or the family's), so that we do not count those as
+     players; it does not carry the nickname or the access record either. Each copy replaces the one before and
      deletes itself after <strong>2 days</strong>, so a deleted account leaves the report within 2 days
      at most. The list and the copy do not go into the game's analytics, are not matched with them, and
      are not used for anything else.</p>
@@ -695,7 +712,7 @@
      its own; if it is not, or if you hid the e-mail, you join them in the game itself. In our
      panel we find the account by the e-mail of either one.</p>
   <p><strong>Courtesy Premium.</strong> To grant or renew a courtesy Premium, we find the account in
-     our administration panel, by its e-mail, name or nickname; if you sent us the e-mail of your
+     our administration panel, by its e-mail or nickname; if you sent us the e-mail of your
      Google account, it is used only for that. The courtesy does not keep the e-mail: we keep only its start,
      end and reason, tied to the account's opaque identifier, and we delete them when you delete the
      account. The message in which you sent us the e-mail stays in our mailbox, like any message you
@@ -806,22 +823,19 @@
      seen, a purchase completed, a Petal obtained by ad, by purchase or for free, and a subscription
      starting or lapsing. The events are the same for every player. Alongside them go those services'
      standard technical data: the device model, the system version, the country and the language.</p>
-  <p><strong>What changes with age, and only this.</strong> Before the first ad, the game asks your age
-     (section 6) and keeps only the band.</p>
-  <ul>
-    <li><strong>If you did not answer, skipped, or answered under 18</strong>: the events go
-        <strong>without any identifier</strong>. Firebase Analytics runs in consent mode with every
-        storage denied, so it sends no device or installation identifier with them.</li>
-    <li><strong>If you answered 18 or over</strong>: Firebase Analytics keeps a per-installation
-        identifier, which it generates itself and which disappears when you uninstall the game.</li>
-  </ul>
+  <p><strong>Age does not change analytics.</strong> Whatever your answer to the age question (section 6), and
+     whether or not you answered, the events go <strong>without any identifier</strong>: Firebase Analytics runs in
+     consent mode with every storage denied, so it sends no device or installation identifier with them. Until the
+     version of the game that brought this change, someone who answered 18 or over had a per-installation
+     identifier; on the first start after updating, Firebase may still use it for a moment, before the game denies
+     the storage, and never again after that.</p>
   <p><strong>Crash reports are the same for everyone.</strong> Whatever your age, and whether or not
      you answered, when the game fails Crashlytics sends a crash report: the error's stack trace, the
      state of the game at that moment and the device's technical data above. The only identifier it
      carries is an <strong>installation identifier</strong>, made of a random number Crashlytics
      generates itself and Firebase's installation number; it identifies this installation of the game,
      not you. It carries no name, no e-mail, no text you wrote and not your age band.</p>
-  <p>Your age band decides what analytics keeps on your device and is not sent.
+  <p>Your age band is not sent.
      <strong>Settings → Delete my data</strong> also reaches Firebase: it stops sending the game's
      errors to Crashlytics at once, erases Firebase's installation number (on the device and on
      Firebase's servers), denies every storage again and erases from the device the analytics data,
@@ -834,7 +848,8 @@
      treats you as someone who has not answered.</p>
   <p><strong>What this does not erase.</strong> What had already been sent stays with Google, tied to
      identifiers that no longer exist on your device, and is erased by the retention period:
-     <strong>2 months</strong> for analytics data and <strong>90 days</strong> for crash reports.</p>
+     <strong>2 months</strong> for analytics data and, for crash reports, <strong>90 days</strong>, when Google
+     starts removing them.</p>
 
   <h3 id="counts">10.1 Windows and iPhone: simple counts, with no identifier</h3>
   <p>The Windows and iPhone versions do not use Firebase. They only count, on our server, a few steps at
@@ -1038,7 +1053,7 @@
         Premium, until a newer answer replaces it or until you sign out
         (<a href="#account">section 8</a>).</li>
     <li><strong>Account and leaderboard</strong>: for as long as the account exists, including the
-        e-mail, the name, the picture link and the access record the sign-in keeps
+        e-mail and the access record the sign-in keeps
         (<a href="#account">section 8</a>). The raw list of moves, after 7 or 30
         days, or while the run is among the 10 best of the Run board (<a href="#leaderboard">section
         9</a>). Supabase's technical logs, within a few days; Google Cloud's request
@@ -1057,7 +1072,7 @@
         the contest and the answer): at most <strong>24 months</strong> after the case's last message, to
         answer a new contest or complaint about it (<a href="#review">section 9</a>).</li>
     <li><strong>Analytics (Firebase)</strong>: <strong>2 months</strong>. <strong>Crash reports
-        (Crashlytics)</strong>: <strong>90 days</strong> (<a href="#analytics">section 10</a>).</li>
+        (Crashlytics)</strong>: <strong>90 days</strong>, when Google starts removing them (<a href="#analytics">section 10</a>).</li>
     <li><strong>Purchase audit record</strong>: kept as a defence against fraud, and
         <strong>without the account identifier</strong> from the moment you delete your account
         (<a href="#deletion">section 15</a>).</li>
@@ -1066,6 +1081,14 @@
         after you delete the account too, with the account's opaque identifier, without e-mail or name
         (<a href="#review">section 9</a>).</li>
   </ul>
+  <p id="retention-children"><strong>Children's data (COPPA, United States).</strong> From someone who answered under
+     13, or did not answer, we keep only what the list above says, for the same purposes: making the game work (the
+     progress, on the device), fixing failures (crash reports, which Google starts removing after 90 days), measuring whether the game works (analytics
+     without an identifier, 2 months), answering whoever wrote to us (feedback, at most 24 months) and, if the child
+     signs in with an account, keeping the account, the leaderboard and the Duel for as long as the account exists,
+     until it is deleted in the game, through the <a href="delete-account.en.html">Delete your account</a> page or at
+     a parent's request (<a href="#children">section 5</a>). We keep none of it longer than that purpose needs, and
+     we delete it the same ways. This is the published summary of our written retention policy.</p>
 
   <h2 id="rights">15. Your rights, and how to use them</h2>
   <p>The LGPD gives you, among others, the rights of confirmation, access, correction, anonymisation,
@@ -1080,7 +1103,7 @@
         (<a href="#counts">section 10.1</a>): they are totals that link to no one, so there is nothing to
         locate for a person.</li>
     <li><strong>Delete the account</strong>: Settings → Account → <strong>Delete my account</strong>,
-        which immediately deletes the account (with the e-mail, the name, the picture link and the
+        which immediately deletes the account (with the e-mail and the
         access record the sign-in keeps), the nickname, the portrait, the runs submitted to the
         leaderboard and the subscription link (on Windows, with the Microsoft Store ID key); the
         account's copy in our internal report leaves within 2 days at most
@@ -1117,7 +1140,9 @@
      database and to the feedback spreadsheet is restricted to us. No system is perfect and we cannot
      promise absolute security. We hold no password of yours and no payment data, and the game server
      keeps no IP address, which sharply limits what an incident could expose. What the sign-in keeps
-     about your account is in <a href="#account">section 8</a>.</p>
+     about your account is in <a href="#account">section 8</a>. We keep a written information security program,
+     with a person in charge, a risk assessment at least once a year and the safeguards it calls for, which covers
+     children's data too.</p>
 
   <h2>17. Changes to this policy</h2>
   <p>We may update this policy; the “Last updated” date will change and, for material changes, we will
