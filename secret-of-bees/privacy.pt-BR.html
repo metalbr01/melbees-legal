@@ -11,9 +11,50 @@
   <p class="lang"><a href="privacy.en.html">English</a> · <strong>Português</strong></p>
 
   <h1>Política de Privacidade - Melbees: The Secret of Bees</h1>
-  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 22/12/2026</p>
+  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 23/12/2026</p>
 
   <!--
+    VERSÃO 16 = O FIREBASE NO IPHONE (#844 e #898, 20/12/2026, rascunho): na seção 2.4, o iPhone deixa de dizer que
+    não há Firebase e passa a dizer o que manda a partir da versão 1.0.50 (os relatórios de falha do Crashlytics, para
+    todos, e os acontecimentos de jogo do Firebase Analytics sem identificador, como no Android, além das contagens
+    da seção 10.1); na seção 10, a seção passa a valer para o Android e para o iPhone, o iPhone sem o IDFA (a versão
+    do Firebase Analytics sem ele) e sem o IDFV; o parágrafo dos relatórios de falha diz o que vai de um erro (#897,
+    Android e iPhone): dos erros do próprio jogo só o tipo, nunca a mensagem, e uma falha no código do sistema ou de
+    uma biblioteca com a mensagem que esse código escreveu; e Apagar meus dados ganha as diferenças do iPhone (o que
+    já foi entregue ao serviço de transmissão do Google sai mesmo assim, com os identificadores de antes; o que o
+    Crashlytics já tinha começado a enviar naquela abertura também sai, com os identificadores de antes ou os novos;
+    o que ainda está no aparelho é apagado numa abertura seguinte, e o Crashlytics só volta depois de o jogo conferir
+    que nada antigo sobrou, ficando desligado na abertura inteira quando não consegue conferir; o identificador do
+    Crashlytics normalmente muda no primeiro envio comum, mas um envio urgente na abertura ou antes de ler o número
+    novo do Firebase ainda leva o antigo, e num aparelho que nunca enviou relatório ele continua o mesmo); em "O que
+    isso não apaga", a ressalva do identificador do Crashlytics no iPhone; nas seções 10.1 e 10.2 e na lista de
+    operadores, o iPhone ao lado do Android (specs/50-architecture/analytics-and-telemetry.md §7.2 e §7.2.1).
+    Nenhum dado novo além do que o Android já manda.
+    ORDEM: publicar na palavra do Owner antes de a versão 1.0.50 do iPhone estar à venda, nunca antes das versões
+    13, 14 e 15; junto com as respostas da App Privacy de launch/store-listing/app-store.md §11.10. A data de
+    "Última atualização" passa a ser a da publicação.
+
+    VERSÃO 15 = A PROVA DA SUSPENSÃO (#853, 14/12/2026): na seção 9 (a lista de jogadas crua, antes de "A revisão
+    de partidas e a suspensão") e na seção 14 ("Conta e ranking"), a lista de jogadas das partidas removidas na
+    revisão de uma conta suspensa do ranking online que ainda guardamos fica guardada enquanto a suspensão durar,
+    sem prazo, e por mais 7 dias depois dela, como prova numa contestação, e então volta aos prazos de sempre
+    (migração 0048, leaderboard-v2.md §8 e §12.1).
+    Revisão por Codex e Kiro, sem parecer jurídico. ORDEM: publicar só depois de a 0048 estar aplicada no
+    melbees-prod e os serviços api e cron da mesma versão no ar (o cron é quem apaga; o servidor vai no próximo
+    trem, com o sim do Owner), nunca antes da versão 14; pode sair junto com ela e com a frase de restaurar dos Termos (seção 9). A data de "Última
+    atualização" passa a ser a da publicação.
+
+    VERSÃO 14 = O REGISTRO DO RANKING SEM A CONTA APAGADA (#856, 14/12/2026): na seção 8 ("Premium de
+    cortesia", o registro do painel de cada cortesia dada ou retirada), na seção 9 ("A revisão de
+    partidas e a suspensão") e na seção 14 ("Registro das decisões do ranking"), o registro das decisões do
+    ranking (admin.audit) perde o identificador da conta quando ela é apagada, como o registro de auditoria da
+    compra (o banco guarda o identificador numa coluna que ele mesmo esvazia ao apagar a conta, e nunca no texto do
+    registro), e o que sobra é apagado 24 meses depois da decisão (migração 0047, leaderboard-v2.md §12 e §12.1).
+    Não chama o que sobra de anônimo. Revisão por Codex, Kiro e AGY, sem parecer jurídico. ORDEM: publicar só depois
+    de a 0047 estar aplicada no melbees-prod e os serviços api e cron da mesma versão no ar (o cron é quem apaga
+    aos 24 meses; o servidor vai no próximo trem, com o sim do Owner); pode sair junto com as versões 11, 12 e 13 se isso já estiver no ar, e nunca antes. A data de
+    "Última atualização" passa a ser a da publicação.
+
     VERSÃO 13 = O QUE FICA SEM CONSENTIMENTO NA EUROPA, A CONTA SEM NOME E FOTO, E A COPPA POR ESCRITO (#859,
     14/12/2026): na seção 6, o pedido de 13 a 17 vai como o de criança (sem AAID nem IDFA, classificação mais baixa), no Android e no iPhone; na seção 8,
     o Supabase deixa de guardar o nome e o link da foto do Google (a migração 0046) e a cópia da lista de contas no
@@ -445,11 +486,15 @@
         6</a>), com a pergunta de idade da <a href="#criancas">seção 5</a>, e uma coisa a mais: antes do
         primeiro anúncio, o iPhone faz a pergunta da Apple de <strong>Transparência de Rastreamento de
         Apps</strong> (<a href="#att">seção 6</a>).</li>
-    <li><strong>Não há Firebase</strong>: nenhum relatório de falha é enviado, e nenhum acontecimento
-        de jogo vai para o Google. O que o iPhone envia ao nosso servidor são <strong>contagens simples,
-        sem identificador</strong> (a <a href="#contagens">seção 10.1</a>) e, se a instalação veio de um
-        anúncio do Apple Ads, os números da campanha dele (a <a href="#apple-ads">seção 10.3</a>); o resto
-        da <a href="#analises">seção 10</a> vale só para o Android.</li>
+    <li><strong>A partir da versão 1.0.50, o Firebase funciona como no Android</strong>
+        (<a href="#analises">seção 10</a>): quando o jogo falha, o Firebase Crashlytics envia um relatório de
+        falha, para todos, e os acontecimentos de jogo vão ao Google Analytics para Firebase sem nenhum
+        identificador. O iPhone usa a versão do Firebase Analytics que nem tem como ler o identificador de
+        publicidade (IDFA), e a leitura do identificador do fornecedor (IDFV) fica desligada. Além disso, o
+        iPhone envia ao nosso servidor <strong>contagens simples, sem identificador</strong> (a
+        <a href="#contagens">seção 10.1</a>) e, se a instalação veio de um anúncio do Apple Ads, os números da
+        campanha dele (a <a href="#apple-ads">seção 10.3</a>). Até a versão 1.0.49 não havia Firebase no
+        iPhone.</li>
     <li><strong>O feedback funciona como no Android</strong> (<a href="#feedback">seção 11</a>); no bloco
         técnico, a plataforma aparece como iOS.</li>
     <li><strong>Os recados do time</strong> chegam como em todo aparelho (<a href="#pais">seção 12</a>);
@@ -714,7 +759,9 @@
      conta no nosso painel de administração, pelo e-mail ou pelo apelido; se você nos
      mandou o e-mail da sua conta Google, ele serve só para isso. A cortesia não guarda o e-mail: guardamos só
      o início, o fim e o motivo dela, ligados ao identificador opaco da conta, e apagamos isso quando
-     você apaga a conta. A mensagem em que você nos mandou o e-mail fica no nosso e-mail, como
+     você apaga a conta. O registro do nosso painel de cada vez que demos ou retiramos uma cortesia, com a
+     data, o fim e o motivo, perde o identificador da conta quando ela é apagada e é apagado quando a ação
+     completa <strong>24 meses</strong>, ou logo depois da exclusão, se ela já tiver mais que isso. A mensagem em que você nos mandou o e-mail fica no nosso e-mail, como
      qualquer mensagem que você nos envia.</p>
   <p>Para você não precisar entrar de novo cada vez que abre o jogo, <strong>a sessão fica guardada
      neste aparelho</strong>: só a credencial que a renova, nunca o seu nome nem o seu e-mail. No
@@ -763,7 +810,11 @@
   <p>A lista de jogadas crua é apagada depois da conferência: <strong>7 dias</strong> depois do
      resultado, numa partida do Run, e <strong>30 dias</strong> depois da data, numa do Desafio diário.
      Ela fica guardada enquanto a partida espera a conferência ou a revisão, e enquanto está entre as 10
-     melhores do quadro do Run, como prova de que o tempo é real. O tempo e a posição ficam, no máximo,
+     melhores do quadro do Run, como prova de que o tempo é real. Quando suspendemos uma conta do ranking
+     online, a lista que ainda guardamos das partidas dela removidas na revisão fica guardada enquanto a
+     suspensão durar, sem prazo, e por mais 7 dias depois que ela acaba, como prova numa contestação
+     (<a href="#revisao">abaixo</a>); depois disso, ou quando o tempo volta ao ranking, segue esses prazos.
+     O tempo e a posição ficam, no máximo,
      enquanto a sua conta existir. O nosso servidor do jogo <strong>não guarda o seu endereço
      IP</strong> em tabela nenhuma: ele o usa em memória, no instante da chamada, para limitar o número
      de pedidos. O Google Cloud, que hospeda o servidor como nosso operador, registra cada pedido feito
@@ -778,8 +829,10 @@
      nem o seu nome. Ele serve para defender o ranking contra trapaça e para responder a uma
      contestação. Quando suspendemos uma conta, avisamos no e-mail da conta, que achamos no nosso painel
      (<a href="#conta">seção 8</a>), e, nos aplicativos, por um recado no jogo endereçado a ela. Quando você apaga a
-     conta, a conta e as partidas são apagadas, mas esse registro fica, com o identificador da conta,
-     enquanto existir o ranking online (<a href="#retencao">seção 14</a>).</p>
+     conta, a conta e as partidas são apagadas, e <strong>retiramos desse registro o identificador da sua
+     conta</strong>. Conservamos as informações sobre a decisão, como o código da partida, a data, o motivo e as
+     mudanças no ranking, para defender a decisão numa reclamação que chegue depois, até a decisão completar
+     <strong>24 meses</strong>, ou até logo depois da exclusão, se ela já tiver mais que isso (<a href="#retencao">seção 14</a>).</p>
 
 <h3 id="duelo">9.1 O Duelo, jogar com um amigo</h3>
 <p>O Duelo precisa de uma conta (<a href="#conta">seção 8</a>), porque o seu amigo vê o seu apelido e o seu rosto. Os dois vêm
@@ -802,16 +855,18 @@
 <p><strong>Esconder a aba conta como sair do Duelo</strong>, inclusive ao trocar de aba ou minimizar o navegador. A conexão com a sala é interrompida; se você ficar ausente por <strong>15 segundos</strong> durante a partida e o outro jogador continuar conectado, ele vence por W.O. Voltar antes do prazo permite retomar a mesma vaga. Não há vitória se os dois estiverem ausentes.</p>
 
   <h2 id="analises">10. Análises e relatórios de falha</h2>
-  <p><strong>Esta seção vale só para o Android</strong>: as versões para Windows e para iPhone não usam
-     Firebase (<a href="#windows">seção 2.1</a>, <a href="#iphone">seção 2.4</a>); o que elas enviam está na
-     <a href="#contagens">seção 10.1</a>, e a chave do estúdio, na <a href="#estudio">seção 10.2</a>.</p>
+  <p><strong>Esta seção vale para o Android e, a partir da versão 1.0.50, para o iPhone</strong>
+     (<a href="#iphone">seção 2.4</a>). A versão para Windows não usa Firebase (<a href="#windows">seção
+     2.1</a>); o que ela envia, e o que o iPhone envia além do Firebase, está na <a href="#contagens">seção
+     10.1</a>, e a chave do estúdio, na <a href="#estudio">seção 10.2</a>.</p>
   <p>Usamos o <strong>Google Analytics para Firebase</strong> e o <strong>Firebase Crashlytics</strong>
      para saber se o jogo funciona e onde ele quebra. Eles são configurados
      <strong>como operação interna</strong>, e essa configuração é a razão pela qual podemos usá-los
      com todos os jogadores:</p>
   <ul>
     <li><strong>A coleta do identificador de publicidade está desligada</strong>, explicitamente, para
-        todo mundo.</li>
+        todo mundo. No iPhone, o jogo usa a versão do Firebase Analytics sem o identificador de publicidade
+        (IDFA), e a leitura do identificador do fornecedor (IDFV) está desligada.</li>
     <li><strong>Os sinais de personalização de anúncios estão desligados</strong> e o
         <em>Google Signals</em> está desligado. Nada disso é ligado ao AdMob nem a públicos de
         publicidade.</li>
@@ -837,7 +892,9 @@
      citados acima. O único identificador que ele leva é um <strong>identificador de
      instalação</strong>, feito de um número aleatório que o próprio Crashlytics gera e do número de
      instalação do Firebase; ele identifica esta instalação do jogo, e não você. Não leva nome,
-     e-mail, texto que você escreveu nem a sua faixa de idade.</p>
+     e-mail nem a sua faixa de idade. De um erro do próprio jogo vai só o tipo do erro, nunca a mensagem;
+     uma falha dentro do código do sistema do aparelho ou de uma biblioteca vai com a mensagem que esse
+     código escreveu, e o código do próprio jogo não põe nela nada seu.</p>
   <p>A sua faixa de idade não é enviada.
      <strong>Configurações → Apagar meus dados</strong> também chega ao Firebase: para na hora de mandar ao
      Crashlytics as falhas do jogo, apaga o número de instalação do Firebase (no aparelho e nos
@@ -850,13 +907,32 @@
      nenhum esperando. Apagar o
      número de instalação precisa de internet: sem ela, o jogo avisa que a exclusão não ficou completa,
      e você pode tentar de novo. Depois disso o jogo volta a tratar você como quem não respondeu.</p>
+  <p><strong>No iPhone, algumas coisas são diferentes.</strong> Para enviar um relatório de falha, o
+     Crashlytics o entrega a um serviço de transmissão do próprio Google, no aparelho. O que já foi
+     entregue a esse serviço (nos segundos depois de uma falha, com internet, ou por mais tempo, sem ela) é
+     enviado de qualquer jeito, mesmo depois de <strong>Apagar meus dados</strong>, com os identificadores
+     de antes, e o jogo não tem como alcançá-lo. O que o Crashlytics já tinha começado a enviar quando o
+     jogo abriu também sai, com os identificadores de antes ou já com os novos. O que ainda está guardado
+     no aparelho é apagado numa abertura seguinte, e o jogo só volta a ligar o Crashlytics depois de
+     conferir que nenhum desses relatórios antigos sobrou; se não consegue conferir, o Crashlytics fica
+     desligado naquela abertura inteira, e o jogo confere de novo numa abertura seguinte. O identificador
+     do Crashlytics não é trocado na hora: normalmente ele muda no primeiro envio comum de um relatório
+     depois da exclusão, mas um relatório enviado com urgência, logo depois de uma falha na abertura do
+     jogo, ou antes de o Crashlytics conseguir ler o novo número de instalação do Firebase, ainda leva o
+     antigo; e, se este aparelho nunca tinha enviado um relatório antes da exclusão, o identificador do
+     Crashlytics continua o mesmo, ao lado de um número de instalação do Firebase novo. Se o iPhone não
+     conseguir guardar que o Crashlytics foi desligado (por exemplo, sem espaço livre), o jogo avisa que a
+     exclusão não ficou completa; nesse caso, uma falha do jogo no resto daquela abertura pode ser enviada
+     quando ele abrir de novo, antes de você tentar outra vez.</p>
   <p><strong>O que isso não apaga.</strong> O que já tinha sido enviado continua no Google, ligado a
-     identificadores que não existem mais no seu aparelho, e é apagado pelo prazo de guarda: <strong>2
+     identificadores que não existem mais no seu aparelho (no iPhone, o identificador do Crashlytics pode
+     continuar o mesmo, como dito acima), e é apagado pelo prazo de guarda: <strong>2
      meses</strong> para os dados de análise e, para os relatórios de falha, <strong>90 dias</strong>, quando o Google
      começa a apagá-los.</p>
 
   <h3 id="contagens">10.1 Windows e iPhone: contagens simples, sem identificador</h3>
-  <p>As versões para Windows e para iPhone não usam o Firebase. Elas só contam, no nosso servidor, alguns
+  <p>A versão para Windows não usa o Firebase, e o iPhone manda estas contagens além dele (a partir da versão
+     1.0.50, <a href="#analises">seção 10</a>). As duas contam, no nosso servidor, alguns
      passos do começo do jogo, como números, para sabermos se o jogo está sendo aberto e jogado nessas
      lojas. São contagens de acontecimentos, não de pessoas.</p>
   <ul>
@@ -905,7 +981,7 @@
      desligada.</p>
   <ul>
     <li><strong>O que ela faz, ligada</strong>: junta um sinal de teste, o número 1, ao que o aparelho já
-        envia: aos acontecimentos de jogo do Firebase (Android), às contagens do servidor (Windows e iPhone,
+        envia: aos acontecimentos de jogo do Firebase (Android e, a partir da versão 1.0.50, iPhone), às contagens do servidor (Windows e iPhone,
         <a href="#contagens">seção 10.1</a>) e aos acontecimentos do Desafio diário no navegador (Google
         Analytics). Os acontecimentos automáticos desses serviços não levam o sinal. Nada mais muda no que é
         enviado.</li>
@@ -1038,7 +1114,7 @@
         Apple (<a href="#apple">seção 8</a>).</li>
     <li><strong>Google AdMob (Google)</strong>, no Android e no iPhone: serve os anúncios recompensados
         (<a href="#anuncios">seção 6</a>).</li>
-    <li><strong>Firebase (Google)</strong>, no Android - análises e relatórios de falha
+    <li><strong>Firebase (Google)</strong>, no Android e, a partir da versão 1.0.50, no iPhone - análises e relatórios de falha
         (<a href="#analises">seção 10</a>).</li>
     <li><strong>Supabase</strong> - faz a autenticação da conta Google (e, no iPhone, da conta Apple) e
         hospeda o banco do ranking (seções <a href="#conta">8</a> e <a href="#ranking">9</a>), como nosso operador.</li>
@@ -1065,7 +1141,8 @@
     <li><strong>Conta e ranking</strong>: enquanto a conta existir, inclusive o e-mail e o registro de acesso
         que o login guarda (<a href="#conta">seção 8</a>). A lista de
         jogadas crua, em 7 ou 30 dias, ou enquanto a partida estiver entre as 10 melhores do quadro do
-        Run (<a href="#ranking">seção 9</a>). Os registros técnicos do Supabase, em poucos
+        Run, ou, numa partida removida na revisão, enquanto a conta estiver suspensa do ranking online e
+        por mais 7 dias (<a href="#ranking">seção 9</a>). Os registros técnicos do Supabase, em poucos
         dias; o registro de pedidos do Google Cloud, em <strong>30 dias</strong>
         (<a href="#ranking">seção 9</a>).</li>
     <li><strong>As mensagens de uma sala do Duelo</strong>: até a sala acabar, em cerca de 30 minutos no máximo, e apagadas na hora; a entrada da sala numa lista pública, até 90 segundos depois da última renovação (<a href="#duelo">seção 9.1</a>).</li>
@@ -1087,8 +1164,9 @@
         <strong>sem o identificador da conta</strong> a partir do momento em que você apaga a conta
         (<a href="#exclusao">seção 15</a>).</li>
     <li><strong>Registro das decisões do ranking</strong> (revisão de partidas e suspensão): enquanto
-        existir o ranking online, para defendê-lo contra trapaça e responder a contestações. Ele fica
-        também depois que você apaga a conta, com o identificador opaco dela, sem e-mail nem nome
+        existir o ranking online, para defendê-lo contra trapaça e responder a contestações. Quando
+        você apaga a conta, ele fica <strong>sem o identificador da conta</strong> e é apagado quando a
+        decisão completa <strong>24 meses</strong>, ou logo depois da exclusão, se ela já tiver mais que isso
         (<a href="#revisao">seção 9</a>).</li>
   </ul>
   <p id="retencao-criancas"><strong>Dados de crianças (COPPA, Estados Unidos).</strong> De quem respondeu menos de

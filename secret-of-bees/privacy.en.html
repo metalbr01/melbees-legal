@@ -11,9 +11,49 @@
   <p class="lang"><strong>English</strong> · <a href="privacy.pt-BR.html">Português</a></p>
 
   <h1>Privacy Policy - Melbees: The Secret of Bees</h1>
-  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-22</p>
+  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-23</p>
 
   <!--
+    VERSION 16 = FIREBASE ON THE IPHONE (#844 and #898, 2026-12-20, draft): in section 2.4 the iPhone no longer
+    says there is no Firebase and says what it sends from version 1.0.50 (Crashlytics crash reports, for everyone,
+    and Firebase Analytics game events with no identifier, as on Android, beside the counts of section 10.1); in
+    section 10 the section applies to Android and the iPhone, the iPhone without the IDFA (the Firebase Analytics
+    build without it) and without the IDFV; the crash-report paragraph says what goes of an error (#897, Android and
+    iPhone): of the game's own errors only the kind, never the message, and a failure in the system's or a library's
+    code with the message that code wrote; and Delete my data gains the iPhone's differences (what was already handed
+    to Google's transport service goes out anyway, with the earlier identifiers; what Crashlytics had already started
+    sending in that opening goes too, with the earlier identifiers or the new ones; what is still on the device is
+    erased at a later opening, and Crashlytics comes back only after the game confirms nothing old is left, staying
+    off for the whole opening when it cannot confirm; Crashlytics' identifier normally changes at the first ordinary
+    sending, but an urgent one at start-up or one before the new Firebase number is read still carries the old one,
+    and on a device that never sent a report it stays the same); in "What this does not erase", the iPhone's caveat on
+    Crashlytics' identifier; in sections 10.1 and 10.2 and the list of operators, the iPhone beside Android
+    (specs/50-architecture/analytics-and-telemetry.md §7.2 and §7.2.1). No data beyond what Android already sends.
+    ORDER: publish on the Owner's word before the iPhone's 1.0.50 is on sale, never before versions 13, 14 and 15;
+    together with the App Privacy answers of launch/store-listing/app-store.md §11.10. "Last updated" becomes the
+    publication date.
+
+    VERSION 15 = THE EVIDENCE OF A SUSPENSION (#853, 2026-12-14): in section 9 (the raw list of moves, before
+    "Reviewing runs and suspending an account") and section 14 ("Account and leaderboard"), the list of moves of
+    the runs removed on review from an account suspended from the online leaderboard that we still keep is kept
+    while the suspension lasts, with no end date, and for 7 more days after it, as evidence for a contest, and then
+    goes back to the usual periods (migration 0048, leaderboard-v2.md §8 and §12.1). Reviewed by Codex and Kiro, not by a lawyer. ORDER: publish only after 0048
+    is applied to melbees-prod and the api and cron services of the same version are live (cron is what deletes;
+    the server goes with the next train, on the Owner's yes), never before version 14; it may go out with it and with the Terms' restore sentence
+    (section 9). "Last updated" becomes the publication date.
+
+    VERSION 14 = THE LEADERBOARD RECORD WITHOUT THE DELETED ACCOUNT (#856, 2026-12-14): in section 8
+    ("Courtesy Premium", the panel's record of each courtesy granted or revoked), section 9
+    ("Reviewing runs and suspending an account") and section 14 ("Record of leaderboard decisions"), the record of
+    leaderboard decisions (admin.audit) loses the account's identifier when the account is deleted, like the
+    purchase audit log (the database keeps the identifier in a column it empties itself when the account is
+    deleted, and never in the record's text), and what is left is deleted 24 months after the decision (migration
+    0047, leaderboard-v2.md §12 and §12.1). It does not call what is left anonymous. Reviewed by Codex, Kiro and
+    AGY, not by a lawyer. ORDER: publish only after 0047 is applied to melbees-prod and the api and cron services of
+    the same version are live (cron is what deletes at 24 months; the server goes with the next train, on the
+    Owner's yes); it may go out with versions 11, 12 and 13 if that
+    is already live, and never before. "Last updated" becomes the publication date.
+
     VERSION 13 = WHAT STAYS WITHOUT CONSENT IN EUROPE, THE ACCOUNT WITHOUT NAME AND PICTURE, AND COPPA IN WRITING
     (#859, 2026-12-14): in section 6, the 13 to 17 request goes as a child's (no AAID or IDFA, the lowest rating), on Android and the iPhone; in
     section 8, Supabase stops keeping Google's name and picture link (migration 0046) and the copy of the accounts
@@ -448,11 +488,14 @@
         age question of <a href="#children">section 5</a>, and one thing more: before the first ad, the
         iPhone asks Apple's <strong>App Tracking Transparency</strong> question
         (<a href="#att">section 6</a>).</li>
-    <li><strong>There is no Firebase</strong>: no crash report is sent, and no game event goes to
-        Google. What the iPhone sends to our server is <strong>simple counts, with no identifier</strong>
-        (<a href="#counts">section 10.1</a>) and, if the install came from an Apple Ads ad, the numbers of
-        that campaign (<a href="#apple-ads">section 10.3</a>); the rest of
-        <a href="#analytics">section 10</a> applies to Android only.</li>
+    <li><strong>From version 1.0.50, Firebase works as on Android</strong>
+        (<a href="#analytics">section 10</a>): when the game crashes, Firebase Crashlytics sends a crash
+        report, for everyone, and game events go to Google Analytics for Firebase with no identifier. The
+        iPhone uses the Firebase Analytics build that cannot even read the advertising identifier (IDFA),
+        and the reading of the identifier for vendors (IDFV) is off. Besides that, the iPhone sends our
+        server <strong>simple counts, with no identifier</strong> (<a href="#counts">section 10.1</a>) and,
+        if the install came from an Apple Ads ad, the numbers of that campaign (<a href="#apple-ads">section
+        10.3</a>). Up to version 1.0.49 there was no Firebase on the iPhone.</li>
     <li><strong>Feedback works as on Android</strong> (<a href="#feedback">section 11</a>); in the
         technical block, the platform shows as iOS.</li>
     <li><strong>The team's messages</strong> arrive as on every device (<a href="#parents">section
@@ -715,7 +758,9 @@
      our administration panel, by its e-mail or nickname; if you sent us the e-mail of your
      Google account, it is used only for that. The courtesy does not keep the e-mail: we keep only its start,
      end and reason, tied to the account's opaque identifier, and we delete them when you delete the
-     account. The message in which you sent us the e-mail stays in our mailbox, like any message you
+     account. Our panel's record of each time we granted or revoked a courtesy, with its date, end and
+     reason, loses the account's identifier when the account is deleted and is deleted once the action is
+     <strong>24 months</strong> old, or shortly after the deletion if it is already older. The message in which you sent us the e-mail stays in our mailbox, like any message you
      send us.</p>
   <p>So that you do not have to sign in again every time you open the game, <strong>the session is
      kept on this device</strong>: only the credential that renews it, never your name or your e-mail.
@@ -765,7 +810,10 @@
   <p>The raw list of moves is deleted after the check: <strong>7 days</strong> after the result, for a
      Run, and <strong>30 days</strong> after the date, for a Daily Challenge. It is kept while the run
      waits for the check or a review, and while it is among the 10 best of the Run board, as proof that the
-     time is real. The time and the rank stay, at most, for as long as your account exists. Our game server <strong>does not store your IP
+     time is real. When we suspend an account from the online leaderboard, the list we still keep of its runs
+     removed on review is kept while the suspension lasts, with no end date, and for 7 more days after it ends,
+     as evidence for a contest (<a href="#review">below</a>); after that, or once the time is back on the
+     leaderboard, it follows these periods. The time and the rank stay, at most, for as long as your account exists. Our game server <strong>does not store your IP
      address</strong> in any table: it uses it in memory, at the instant of the call, to rate-limit
      requests. Google Cloud, which hosts the server as our processor, records each request made to it
      (the IP address, the kind of device, the time and the address called) in a technical log that it
@@ -779,8 +827,11 @@
      your e-mail or your name. It serves to defend the leaderboard against cheating and to answer a
      contest. When we suspend an account, we tell it at the account's e-mail, which we find in our panel
      (<a href="#account">section 8</a>), and, in the apps, with an in-game message addressed to it. When you delete the
-     account, the account and its runs are deleted, but this record stays, with the account's
-     identifier, for as long as the online leaderboard exists (<a href="#retention">section 14</a>).</p>
+     account, the account and its runs are deleted, and <strong>we remove your account identifier from this
+     record</strong>. We keep information about the decision, such as the run's code, the date, the reason and the
+     changes to the leaderboard, to defend the decision in a complaint that arrives later, until the decision
+     is <strong>24 months</strong> old, or until shortly after the deletion if it is already older (<a
+     href="#retention">section 14</a>).</p>
 
 <h3 id="duel">9.1 The Duel, playing a friend</h3>
 <p>The Duel needs an account (<a href="#account">section 8</a>), because your friend sees your nickname and your face. Both come
@@ -803,15 +854,18 @@
 <p><strong>Hiding the tab counts as leaving the Duel</strong>, including switching tabs or minimizing the browser. The room connection is interrupted; if you stay away for <strong>15 seconds</strong> during play while the other player remains connected, they win by walkover. Returning before the deadline lets you resume the same seat. Neither player wins if both are absent.</p>
 
   <h2 id="analytics">10. Analytics and crash reports</h2>
-  <p><strong>This section applies to Android only</strong>: the Windows and iPhone versions do not use
-     Firebase (<a href="#windows">section 2.1</a>, <a href="#iphone">section 2.4</a>); what they send is in
-     <a href="#counts">section 10.1</a>, and the studio switch is in <a href="#studio">section 10.2</a>.</p>
+  <p><strong>This section applies to Android and, from version 1.0.50, to the iPhone</strong>
+     (<a href="#iphone">section 2.4</a>). The Windows version does not use Firebase (<a href="#windows">section
+     2.1</a>); what it sends, and what the iPhone sends besides Firebase, is in <a href="#counts">section
+     10.1</a>, and the studio switch is in <a href="#studio">section 10.2</a>.</p>
   <p>We use <strong>Google Analytics for Firebase</strong> and <strong>Firebase Crashlytics</strong> to
      know whether the game works and where it breaks. They are configured as
      <strong>internal operations</strong>, and that configuration is the reason we can use them with
      every player:</p>
   <ul>
-    <li><strong>Advertising-identifier collection is off</strong>, explicitly, for everyone.</li>
+    <li><strong>Advertising-identifier collection is off</strong>, explicitly, for everyone. On the
+        iPhone, the game uses the Firebase Analytics build without the advertising identifier (IDFA), and
+        the reading of the identifier for vendors (IDFV) is off.</li>
     <li><strong>Ad-personalisation signals are off</strong> and <em>Google Signals</em> is off. None of
         it is linked to AdMob or to advertising audiences.</li>
     <li><strong>Your age band never becomes a statistic</strong>: it is not sent, it is not a dimension
@@ -834,7 +888,10 @@
      state of the game at that moment and the device's technical data above. The only identifier it
      carries is an <strong>installation identifier</strong>, made of a random number Crashlytics
      generates itself and Firebase's installation number; it identifies this installation of the game,
-     not you. It carries no name, no e-mail, no text you wrote and not your age band.</p>
+     not you. It carries no name, no e-mail and not your age band. Of an error in the game's own code it
+     carries only the kind of error, never its message; a failure inside the code of the device's system
+     or of a library goes with the message that code wrote, and the game's own code puts nothing of yours
+     in it.</p>
   <p>Your age band is not sent.
      <strong>Settings → Delete my data</strong> also reaches Firebase: it stops sending the game's
      errors to Crashlytics at once, erases Firebase's installation number (on the device and on
@@ -846,13 +903,31 @@
      finds nothing waiting. Erasing the installation number needs an internet connection: without
      one, the game tells you the deletion was not complete, and you can try again. After it, the game
      treats you as someone who has not answered.</p>
+  <p><strong>On the iPhone, some things differ.</strong> To send a crash report, Crashlytics hands it to
+     a transport service of Google's own, on the device. What was already handed to that service (in the
+     seconds after a crash, online, or longer, offline) is sent anyway, even after <strong>Delete my
+     data</strong>, with the earlier identifiers, and the game cannot reach it. What Crashlytics had
+     already started sending when the game opened goes out too, with the earlier identifiers or already
+     with the new ones. What is still kept on the device is erased at a later opening, and the game turns
+     Crashlytics back on only after confirming that none of those old reports is left; when it cannot
+     confirm it, Crashlytics stays off for that whole opening, and the game checks again at a later one.
+     Crashlytics' identifier is not replaced at once: it normally changes at the first ordinary sending of
+     a report after the deletion, but a report sent urgently, right after a crash while the game opens, or
+     before Crashlytics manages to read Firebase's new installation number, still carries the old one;
+     and, if this device had never sent a report before the deletion, Crashlytics' identifier stays the
+     same, beside a new Firebase installation number. If the iPhone cannot save that Crashlytics was
+     turned off (for example, with no free space), the game says the deletion was not complete; in that
+     case, a crash of the game in the rest of that opening can be sent when it opens again, before you try
+     again.</p>
   <p><strong>What this does not erase.</strong> What had already been sent stays with Google, tied to
-     identifiers that no longer exist on your device, and is erased by the retention period:
+     identifiers that no longer exist on your device (on the iPhone, Crashlytics' identifier can stay the
+     same, as said above), and is erased by the retention period:
      <strong>2 months</strong> for analytics data and, for crash reports, <strong>90 days</strong>, when Google
      starts removing them.</p>
 
   <h3 id="counts">10.1 Windows and iPhone: simple counts, with no identifier</h3>
-  <p>The Windows and iPhone versions do not use Firebase. They only count, on our server, a few steps at
+  <p>The Windows version does not use Firebase, and the iPhone sends these counts besides it (from version
+     1.0.50, <a href="#analytics">section 10</a>). Both count, on our server, a few steps at
      the start of the game, as numbers, so that we know whether the game is being opened and played in
      those stores. They are counts of events, not of people.</p>
   <ul>
@@ -901,7 +976,7 @@
      our team and our family do not count as players in our numbers. It is off by default.</p>
   <ul>
     <li><strong>What it does, when on</strong>: it adds a test mark, the number 1, to what the device
-        already sends: to Firebase's game events (Android), to the server counts (Windows and iPhone,
+        already sends: to Firebase's game events (Android and, from version 1.0.50, iPhone), to the server counts (Windows and iPhone,
         <a href="#counts">section 10.1</a>) and to the events of the Daily Challenge in the browser
         (Google Analytics). The automatic events of those services do not carry the mark. Nothing else
         changes in what is sent.</li>
@@ -1027,7 +1102,7 @@
         with Apple (<a href="#apple">section 8</a>).</li>
     <li><strong>Google AdMob (Google)</strong>, on Android and on the iPhone: serves the rewarded ads
         (<a href="#ads">section 6</a>).</li>
-    <li><strong>Firebase (Google)</strong>, on Android - analytics and crash reports
+    <li><strong>Firebase (Google)</strong>, on Android and, from version 1.0.50, on the iPhone - analytics and crash reports
         (<a href="#analytics">section 10</a>).</li>
     <li><strong>Supabase</strong> - authenticates the Google account (and, on the iPhone, the Apple one)
         and hosts the leaderboard database (sections <a href="#account">8</a> and <a href="#leaderboard">9</a>), as our processor.</li>
@@ -1055,8 +1130,9 @@
     <li><strong>Account and leaderboard</strong>: for as long as the account exists, including the
         e-mail and the access record the sign-in keeps
         (<a href="#account">section 8</a>). The raw list of moves, after 7 or 30
-        days, or while the run is among the 10 best of the Run board (<a href="#leaderboard">section
-        9</a>). Supabase's technical logs, within a few days; Google Cloud's request
+        days, or while the run is among the 10 best of the Run board, or, for a run removed on review,
+        while the account is suspended from the online leaderboard and for 7 more days (<a
+        href="#leaderboard">section 9</a>). Supabase's technical logs, within a few days; Google Cloud's request
         log, after <strong>30 days</strong> (<a href="#leaderboard">section 9</a>).</li>
     <li><strong>The messages of a Duel room</strong>: until the room ends, in about 30 minutes at most, and deleted at once; a public room's entry in the list, up to 90 seconds after its last renewal (<a href="#duel">section 9.1</a>).</li>
     <li><strong>The copy of the accounts list in the internal report</strong>: each copy replaces the one
@@ -1077,8 +1153,9 @@
         <strong>without the account identifier</strong> from the moment you delete your account
         (<a href="#deletion">section 15</a>).</li>
     <li><strong>Record of leaderboard decisions</strong> (run reviews and suspensions): for as long as
-        the online leaderboard exists, to defend it against cheating and to answer contests. It stays
-        after you delete the account too, with the account's opaque identifier, without e-mail or name
+        the online leaderboard exists, to defend it against cheating and to answer contests. When you
+        delete your account, it keeps <strong>no account identifier</strong> and is deleted when the
+        decision is <strong>24 months</strong> old, or shortly after the deletion if it is already older
         (<a href="#review">section 9</a>).</li>
   </ul>
   <p id="retention-children"><strong>Children's data (COPPA, United States).</strong> From someone who answered under
