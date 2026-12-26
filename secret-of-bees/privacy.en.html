@@ -11,9 +11,25 @@
   <p class="lang"><strong>English</strong> · <a href="privacy.pt-BR.html">Português</a></p>
 
   <h1>Privacy Policy - Melbees: The Secret of Bees</h1>
-  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-23</p>
+  <p class="muted">Effective date: 2026-07-27 · Last updated: 2026-12-26</p>
 
   <!--
+    VERSION 17 = THE ANNUAL PREMIUM (#894, 2026-12-26, PUBLISHED on 2026-12-26 on the Owner's word): in section 7 the page no longer says "three items"
+    and "the monthly subscription": the game offers the two Petal packs and Premium in two plans, monthly and annual
+    (on sale since 2026-12-01 in the three stores, #691, premium-subscription.md §1.1), the same Premium, handled the
+    same way; the Google Play subscription's receipt reaches our server only if you signed in with the account
+    (purchase-and-account.md §0), and a Petal pack's never (purchase-routes.md §6.1, "A consumable never reaches
+    the server"); in section 2.4 the Petal-purchase sentence now says that no receipt and nothing that says who you
+    are reaches us, only the event with no player or device identifier that a Petal purchase was made, the one of
+    sections 10 (with the pack, app/lib/analytics/firebase_payload.dart), 10.1 and 10.3 (without it,
+    app/lib/analytics/funnel_transport.dart), and the subscription's sentence now names its events in those
+    sections before what reaches us only with the account. No new data is collected.
+    Reviewed by two consultants, not by a lawyer, with the result on #894.
+    ORDER: versions 13 to 16 are live since 2026-12-22 and 23 (melbees-legal 68b25b1d8 and 2051fac39; the date line
+    above mirrors the published one); no policy draft waits before this one. Publish on the Owner's word, together
+    with THE ANNUAL PREMIUM of the Terms. No server or store condition: it describes what is already on sale.
+    "Last updated" becomes the publication date.
+
     VERSION 16 = FIREBASE ON THE IPHONE (#844 and #898, 2026-12-20, draft): in section 2.4 the iPhone no longer
     says there is no Firebase and says what it sends from version 1.0.50 (Crashlytics crash reports, for everyone,
     and Firebase Analytics game events with no identifier, as on Android, beside the counts of section 10.1); in
@@ -462,9 +478,13 @@
         (<a href="#account">section 8</a>).</li>
     <li><strong>Apple does the charging</strong>, through the App Store purchase system, on your Apple
         account. The items are those of <a href="#purchases">section 7</a>. <strong>We never see or receive
-        your payment details.</strong> From Petal purchases, <strong>nothing reaches us</strong>. From the
-        Premium subscription, <strong>something reaches us only if you signed in with the account</strong>,
-        and it is this:
+        your payment details.</strong> From Petal purchases, <strong>no receipt and nothing that says who you
+        are reaches us</strong>: only the event that a Petal purchase was made, with no player or device
+        identifier, in the analytics of <a href="#analytics">section 10</a>, with the pack bought, and in the
+        counts of sections <a href="#counts">10.1</a> and <a href="#apple-ads">10.3</a>, without it. From the
+        Premium subscription, the events of those sections reach us the same way, with no identifier (the
+        purchase completed, the start or end of the subscription, the free trial seen starting), and,
+        <strong>only if you signed in with the account</strong>, this as well:
         <ul>
           <li><strong>The purchase record, signed by Apple.</strong> It carries the subscription's
               identifier at Apple (the same for the subscription's whole life), the product, the dates and
@@ -659,8 +679,10 @@
      identifier.</p>
 
   <h2 id="purchases">7. In-app purchases</h2>
-  <p>The game offers three items, and none of them is required to play: two <strong>Petal packs</strong>
-     (one-off purchases) and the monthly <strong>Premium</strong> subscription. <strong>There is no
+  <p>The game offers two <strong>Petal packs</strong> (one-off purchases) and the <strong>Premium</strong>
+     subscription, in two plans, <strong>monthly</strong> and <strong>annual</strong>, and none of it is required
+     to play. The two plans are the same Premium, handled the same way in this policy: only how long each payment
+     lasts changes. <strong>There is no
      loot box</strong>: you always know exactly what you are buying, and nothing bought turns into a
      draw. On Windows the Microsoft Store does the charging, and there is also a 1-Petal pack
      (<a href="#windows">section 2.1</a>); on the iPhone the App Store does the charging
@@ -669,10 +691,15 @@
     <li><strong>Google Play does the charging</strong>, through its own billing system.
         <strong>We never see or receive your payment details</strong> - card, billing address or any
         part of them.</li>
-    <li>What reaches us is the <strong>purchase receipt</strong> Google issues: a purchase token, the
-        product identifier and, for the subscription, its state (active, cancelled, in a trial,
-        refunded). We use that to unlock what you bought, to acknowledge the purchase to Google, and
-        to stop one receipt being used on several accounts.</li>
+    <li>From the subscription, the <strong>purchase receipt</strong> Google issues reaches our server
+        <strong>only if you signed in with the account</strong> (<a href="#account">section 8</a>): a
+        purchase token, the product identifier, which says which of the two plans it is, and the
+        subscription's state (active, cancelled, in a trial, refunded). We use that to bind the
+        subscription to your account, to check it with Google, and to stop one receipt being used on
+        several accounts. From Petal purchases, no receipt reaches our server: the game delivers the Petals
+        and acknowledges the purchase to Google on the device itself, and only the event of
+        <a href="#analytics">section 10</a>, with the pack and with no player or device identifier, says it
+        was made.</li>
     <li><strong>Buying does not require an account.</strong> If you have signed in
         (<a href="#account">section 8</a>), the subscription is bound to your account so that you can
         restore it on another device, from the same store or the other one: with the same account, a

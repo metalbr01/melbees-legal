@@ -11,9 +11,25 @@
   <p class="lang"><a href="privacy.en.html">English</a> · <strong>Português</strong></p>
 
   <h1>Política de Privacidade - Melbees: The Secret of Bees</h1>
-  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 23/12/2026</p>
+  <p class="muted">Data de vigência: 27/07/2026 · Última atualização: 26/12/2026</p>
 
   <!--
+    VERSÃO 17 = O PREMIUM ANUAL (#894, 26/12/2026, PUBLICADO em 26/12/2026 na palavra do Owner): na seção 7, a página deixa de dizer "três itens" e
+    "a assinatura mensal": o jogo oferece os dois pacotes de pétalas e o Premium em dois planos, mensal e anual (à
+    venda desde 01/12/2026 nas três lojas, #691, premium-subscription.md §1.1), o mesmo Premium, tratado do mesmo
+    jeito; o comprovante da assinatura do Google Play chega ao nosso servidor só se você entrou com a conta
+    (purchase-and-account.md §0), e o das pétalas nunca (purchase-routes.md §6.1, "A consumable never reaches the
+    server"); na seção 2.4, a frase das compras de pétalas passa a dizer que nenhum comprovante nem nada que diga
+    quem você é chega até nós, só o acontecimento sem identificador de jogador nem de aparelho de que uma compra de
+    pétalas foi feita, o das seções 10 (com o pacote, app/lib/analytics/firebase_payload.dart), 10.1 e 10.3 (sem
+    ele, app/lib/analytics/funnel_transport.dart), e a da assinatura passa a citar os acontecimentos dela nessas
+    seções antes do que chega só com a conta. Nenhum
+    dado novo é coletado. Revisão por dois consultores, sem parecer jurídico, com o resultado na #894.
+    ORDEM: as versões 13 a 16 estão no ar desde 22 e 23/12/2026 (melbees-legal 68b25b1d8 e 2051fac39; a linha
+    da data acima espelha a publicada); nenhum rascunho da política espera antes desta. Publicar na palavra do
+    Owner, junto com o PREMIUM ANUAL dos Termos. Nenhuma condição de servidor nem de loja: descreve o que já está
+    à venda. A data de "Última atualização" passa a ser a da publicação.
+
     VERSÃO 16 = O FIREBASE NO IPHONE (#844 e #898, 20/12/2026, rascunho): na seção 2.4, o iPhone deixa de dizer que
     não há Firebase e passa a dizer o que manda a partir da versão 1.0.50 (os relatórios de falha do Crashlytics, para
     todos, e os acontecimentos de jogo do Firebase Analytics sem identificador, como no Android, além das contagens
@@ -461,8 +477,13 @@
         8</a>).</li>
     <li><strong>Quem cobra é a Apple</strong>, pelo sistema de compras da App Store, na sua conta Apple. Os
         itens são os da <a href="#compras">seção 7</a>. <strong>Nós nunca vemos nem recebemos os seus dados
-        de pagamento.</strong> Das compras de pétalas, <strong>nada chega até nós</strong>. Da assinatura
-        Premium, <strong>algo chega até nós só se você entrou com a conta</strong>, e é isto:
+        de pagamento.</strong> Das compras de pétalas, <strong>nenhum comprovante nem nada que diga quem você
+        é chega até nós</strong>: só o acontecimento de que uma compra de pétalas foi feita, sem identificador de
+        jogador nem de aparelho, nas análises da <a href="#analises">seção 10</a>, com o pacote comprado, e nas
+        contagens das seções <a href="#contagens">10.1</a> e <a href="#apple-ads">10.3</a>, sem ele. Da
+        assinatura Premium chegam do mesmo jeito, sem identificador, os acontecimentos dessas seções (a compra
+        concluída, o início ou o fim da assinatura, o teste grátis visto começando) e, <strong>só se você entrou
+        com a conta</strong>, também isto:
         <ul>
           <li><strong>O registro da compra, assinado pela Apple.</strong> Ele traz o identificador da
               assinatura na Apple (o mesmo durante toda a vida dela), o produto, as datas e se ela está no
@@ -662,9 +683,10 @@
      recebemos o identificador.</p>
 
   <h2 id="compras">7. Compras no aplicativo</h2>
-  <p>O jogo oferece três itens, e nenhum deles é obrigatório para jogar: dois
-     <strong>pacotes de pétalas</strong> (compra avulsa) e a assinatura mensal
-     <strong>Premium</strong>. <strong>Não existe caixa de recompensa</strong>: você sempre sabe
+  <p>O jogo oferece dois <strong>pacotes de pétalas</strong> (compra avulsa) e a assinatura
+     <strong>Premium</strong>, em dois planos, <strong>mensal</strong> e <strong>anual</strong>, e nada disso
+     é obrigatório para jogar. Os dois planos são o mesmo Premium, tratado do mesmo jeito nesta política: muda
+     só por quanto tempo vale cada pagamento. <strong>Não existe caixa de recompensa</strong>: você sempre sabe
      exatamente o que está comprando, e nada comprado vira sorteio. No Windows quem cobra é a
      Microsoft Store, e há também um pacote de 1 pétala (<a href="#windows">seção 2.1</a>); no iPhone
      quem cobra é a App Store (<a href="#iphone">seção 2.4</a>); a lista abaixo descreve o Google
@@ -673,11 +695,15 @@
     <li><strong>Quem cobra é o Google Play</strong>, pelo sistema de faturamento dele.
         <strong>Nós nunca vemos nem recebemos os seus dados de pagamento</strong> - cartão, endereço
         de cobrança ou qualquer parte deles.</li>
-    <li>O que chega até nós é o <strong>comprovante da compra</strong> que o Google emite: um código
-        de compra, o identificador do produto e, no caso da assinatura, o estado dela (ativa,
-        cancelada, em período de testes, estornada). Usamos isso para liberar o que você comprou,
-        para confirmar a compra ao Google e para impedir que um mesmo comprovante seja usado em
-        várias contas.</li>
+    <li>Da assinatura, o <strong>comprovante da compra</strong> que o Google emite chega ao nosso
+        servidor <strong>só se você entrou com a conta</strong> (<a href="#conta">seção 8</a>): um
+        código de compra, o identificador do produto, que diz qual dos dois planos é, e o estado da
+        assinatura (ativa, cancelada, em período de testes, estornada). Usamos isso para ligar a
+        assinatura à sua conta, para conferi-la com o Google e para impedir que um mesmo comprovante seja
+        usado em várias contas. Das compras de pétalas, nenhum comprovante chega ao nosso servidor: o jogo
+        entrega as pétalas e confirma a compra ao Google no próprio aparelho, e só o acontecimento da
+        <a href="#analises">seção 10</a>, com o pacote e sem identificador de jogador nem de aparelho, diz que
+        ela foi feita.</li>
     <li><strong>Comprar não exige conta.</strong> Se você tiver entrado com uma conta
         (<a href="#conta">seção 8</a>), a assinatura fica vinculada a ela, para que você possa
         restaurá-la em outro aparelho, da mesma loja ou da outra: com a mesma conta, uma assinatura do
